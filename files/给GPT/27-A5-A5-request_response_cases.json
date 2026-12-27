@@ -1,0 +1,155 @@
+{
+  "doc": "A5 · request/response/ledger 字段与三身份用例（对齐 tests/test_model_gateway_ledger.py）",
+  "generated_from": "adapters/model_gateway.py + agent/analysis/contracts.py + tests/test_model_gateway_ledger.py",
+  "note": "由现有测试整理，不重复实现测试。F3 三情形到 model_call_unknown 的完整映射在 P2-2 未实现（仅常量级），完整映射是 P2-3 验收前置条件。",
+  "p2_2_status": "constants_and_structs_only",
+  "full_f3_mapping": "NOT TESTED / DEFERRED P2-3",
+  "three_identities": {
+    "request_id": {
+      "role": "逻辑调用身份（不含 attempt）",
+      "rule": "同一次逻辑调用的各 attempt 共享同一 request_id",
+      "tests": [
+        "TestThreeIdentities.test_request_id_stable_across_attempts"
+      ]
+    },
+    "attempt": {
+      "role": "重试序号",
+      "rule": ">=1；每次手动重试递增；UNKNOWN 后新 attempt 不是自动重发",
+      "tests": [
+        "TestThreeIdentities.test_request_id_stable_across_attempts",
+        "TestFaultInjection.test_unknown_not_retried_automatically"
+      ]
+    },
+    "operation_id": {
+      "role": "arena 账本操作身份",
+      "rule": "每 attempt 唯一；缺省派生为 {request_id}:a{attempt}",
+      "tests": [
+        "TestThreeIdentities.test_operation_id_unique_per_attempt"
+      ]
+    }
+  },
+  "ModelCallRequest": {
+    "fields": [
+      "request_id",
+      "attempt",
+      "operation_id",
+      "stage",
+      "model",
+      "messages",
+      "response_format",
+      "max_tokens",
+      "temperature",
+      "timeout_s"
+    ],
+    "identity_fields": ["request_id", "attempt", "operation_id"],
+    "example": {
+      "request_id": "req1",
+      "attempt": 1,
+      "operation_id": "req1:a1",
+      "stage": "scout",
+      "model": null,
+      "messages": [{"role": "user", "content": "hello"}],
+      "response_format": null,
+      "max_tokens": null,
+      "temperature": null,
+      "timeout_s": 0.0
+    },
+    "tests": ["tests/test_model_gateway_ledger.py::_make_call"]
+  },
+  "ModelResponse": {
+    "fields": [
+      "request_id",
+      "attempt",
+      "operation_id",
+      "content",
+      "parsed",
+      "usage",
+      "model_id",
+      "model_version",
+      "finish_reason",
+      "latency_s"
+    ],
+    "identity_fields": ["request_id", "attempt", "operation_id"],
+    "usage_shape": {
+      "model_reported": {"prompt_tokens": 0, "completion_tokens": 0},
+      "gateway_measured": {"latency_s": 0.0}
+    },
+    "example_success": {
+      "request_id": "req1",
+      "attempt": 1,
+      "operation_id": "req1:a1",
+      "content": "{\"hash\": \"...\", \"mock\": true, \"request_id\": \"req1\", \"stage\": \"scout\"}",
+      "parsed": {"hash": "...", "mock": true, "request_id": "req1", "stage": "scout"},
+      "usage": {
+        "model_reported": {"prompt_tokens": 0, "completion_tokens": 0},
+        "gateway_measured": {"latency_s": 0.0}
+      },
+      "model_id": "mock",
+      "model_version": "1.0",
+      "finish_reason": "stop",
+      "latency_s": 0.0
+    },
+    "tests": [
+      "TestLedgerFields.test_deterministic_response",
+      "TestLedgerFields.test_requested_fields",
+      "TestFaultInjection.test_structured_output_invalid"
+    ]
+  },
+  "CallLedgerEntry": {
+    "fields": [
+      "request_id",
+      "attempt",
+      "operation_id",
+      "stage",
+      "model",
+      "prompt_hash",
+      "request_sha256",
+      "status",
+      "billing_state",
+      "cost"
+    ],
+    "status_enum": [
+      "REQUESTED",
+      "SUCCEEDED",
+      "FAILED",
+      "UNKNOWN",
+      "RATE_LIMITED",
+      "QUOTA_EXCEEDED"
+    ],
+    "billing_state_rule": "UNKNOWN 时必为 possibly_billed；其他状态为空串",
+    "cost_rule": "UNKNOWN 不记零费用证明（cost 可为 0.0 但不得据此证明无费用）",
+    "one_entry_per_attempt": true,
+    "size_estimate_bytes": 289,
+    "example": {
+      "request_id": "req1",
+      "attempt": 1,
+      "operation_id": "req1:a1",
+      "stage": "scout",
+      "model": "mock",
+      "prompt_hash": "0123456789abcdef",
+      "request_sha256": "fedcba9876543210",
+      "status": "SUCCEEDED",
+      "billing_state": "",
+      "cost": 0.0
+    },
+    "tests": [
+      "TestThreeIdentities.test_ledger_one_entry_per_attempt",
+      "TestLedgerFields.test_requested_fields"
+    ]
+  },
+  "capacity": {
+    "field": "max_model_calls_per_run",
+    "rule": "B-F2 fail-closed：必须有限正整数；0/None/负数/非 int 构造拒绝",
+    "on_exhaust": "发出前拒绝 RuntimeError；不产生新请求；不覆盖/不删除旧账目；UNKNOWN 账目保留",
+    "tests": [
+      "TestF2Capacity.test_quota_exhausted_rejects",
+      "TestF2Capacity.test_old_records_preserved_on_reject",
+      "TestF2Capacity.test_unknown_records_preserved",
+      "TestF2Capacity.test_default_unconfigured_rejected",
+      "TestF2Capacity.test_zero_capacity_rejected",
+      "TestF2Capacity.test_negative_capacity_rejected",
+      "TestF2Capacity.test_non_int_capacity_rejected",
+      "TestF2Capacity.test_explicit_positive_int_works"
+    ]
+  }
+}
