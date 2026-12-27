@@ -1,0 +1,862 @@
+test_config_hash_deterministic (test_analysis_contracts.TestConfigSnapshot.test_config_hash_deterministic) ... ok
+test_default_capacity_is_unconfigured_sentinel (test_analysis_contracts.TestConfigSnapshot.test_default_capacity_is_unconfigured_sentinel) ... ok
+test_has_max_rendered_prompt_bytes (test_analysis_contracts.TestConfigSnapshot.test_has_max_rendered_prompt_bytes) ... ok
+test_model_call_capacity_accepts_positive_int (test_analysis_contracts.TestConfigSnapshot.test_model_call_capacity_accepts_positive_int) ... ok
+test_model_call_capacity_rejects_non_int (test_analysis_contracts.TestConfigSnapshot.test_model_call_capacity_rejects_non_int) ... ok
+test_model_call_capacity_rejects_unconfigured (test_analysis_contracts.TestConfigSnapshot.test_model_call_capacity_rejects_unconfigured) ... ok
+test_model_call_capacity_rejects_zero_negative (test_analysis_contracts.TestConfigSnapshot.test_model_call_capacity_rejects_zero_negative) ... ok
+test_analysis_result_has_stop_reason_field (test_analysis_contracts.TestFieldOwnership.test_analysis_result_has_stop_reason_field)
+AnalysisResult 有 stop_reason / stop_detail 字段且在 to_dict 中。 ... ok
+test_analysis_result_stop_detail_only_cancelled (test_analysis_contracts.TestFieldOwnership.test_analysis_result_stop_detail_only_cancelled)
+stop_detail 仅 cancelled 时合法；其他情况 INV-8 报。 ... ok
+test_analysis_result_stop_reason_enum_via_validator (test_analysis_contracts.TestFieldOwnership.test_analysis_result_stop_reason_enum_via_validator)
+AnalysisResult.stop_reason 合法值 = {deadline, budget_hard, cancelled, null}。 ... ok
+test_platform_expired_normalization_not_tested (test_analysis_contracts.TestFieldOwnership.test_platform_expired_normalization_not_tested)
+NOT TESTED：platform_expired 归一化（task=platform_settled / ledger=expired）待 TaskRunner 集成阶段。 ... skipped 'platform_expired 归一化待 TaskRunner 集成阶段（P2-4）'
+test_task_stop_reason_cross_layer_mapping_not_tested (test_analysis_contracts.TestFieldOwnership.test_task_stop_reason_cross_layer_mapping_not_tested)
+NOT TESTED：task.stop_reason 跨层映射（R3.1 B 表 10 场景）待 TaskRunner 集成阶段验证。 ... skipped 'task.stop_reason 跨层映射待 TaskRunner 集成阶段（P2-4）'
+test_negative_complete_with_stop_reason (test_analysis_contracts.TestINV1.test_negative_complete_with_stop_reason) ... ok
+test_negative_ok_with_skipped (test_analysis_contracts.TestINV1.test_negative_ok_with_skipped) ... ok
+test_positive_all_ok (test_analysis_contracts.TestINV1.test_positive_all_ok) ... ok
+test_negative_degraded_with_skipped (test_analysis_contracts.TestINV2.test_negative_degraded_with_skipped) ... ok
+test_negative_degraded_with_stop_reason (test_analysis_contracts.TestINV2.test_negative_degraded_with_stop_reason) ... ok
+test_positive_one_degraded (test_analysis_contracts.TestINV2.test_positive_one_degraded) ... ok
+test_negative_stopped_without_skipped (test_analysis_contracts.TestINV3.test_negative_stopped_without_skipped) ... ok
+test_negative_stopped_without_stop_reason (test_analysis_contracts.TestINV3.test_negative_stopped_without_stop_reason) ... ok
+test_positive_stopped (test_analysis_contracts.TestINV3.test_positive_stopped) ... ok
+test_negative_complete_rewritten (test_analysis_contracts.TestINV4.test_negative_complete_rewritten) ... ok
+test_positive_complete_untouched (test_analysis_contracts.TestINV4.test_positive_complete_untouched) ... ok
+test_negative_degraded_without_reason (test_analysis_contracts.TestINV5.test_negative_degraded_without_reason) ... ok
+test_negative_degraded_without_trace (test_analysis_contracts.TestINV5.test_negative_degraded_without_trace) ... ok
+test_positive_degraded_with_degradation_notes (test_analysis_contracts.TestINV5.test_positive_degraded_with_degradation_notes) ... ok
+test_positive_degraded_with_node_errors (test_analysis_contracts.TestINV5.test_positive_degraded_with_node_errors) ... ok
+test_negative_ok_with_reason (test_analysis_contracts.TestINV6.test_negative_ok_with_reason) ... ok
+test_positive_ok_reason_none (test_analysis_contracts.TestINV6.test_positive_ok_reason_none) ... ok
+test_negative_duplicate_stage (test_analysis_contracts.TestINV7.test_negative_duplicate_stage) ... ok
+test_negative_missing_stage (test_analysis_contracts.TestINV7.test_negative_missing_stage) ... ok
+test_negative_wrong_derivation (test_analysis_contracts.TestINV7.test_negative_wrong_derivation) ... ok
+test_positive_derivation (test_analysis_contracts.TestINV7.test_positive_derivation) ... ok
+test_positive_seven_stages_each_once (test_analysis_contracts.TestINV7.test_positive_seven_stages_each_once) ... ok
+test_analysis_error_fields (test_analysis_contracts.TestINV8.test_analysis_error_fields) ... ok
+test_error_kind_enum (test_analysis_contracts.TestINV8.test_error_kind_enum) ... ok
+test_error_stage_enum (test_analysis_contracts.TestINV8.test_error_stage_enum) ... ok
+test_negative_invalid_stage_status (test_analysis_contracts.TestINV8.test_negative_invalid_stage_status) ... ok
+test_negative_invalid_status (test_analysis_contracts.TestINV8.test_negative_invalid_status) ... ok
+test_negative_invalid_stop_reason (test_analysis_contracts.TestINV8.test_negative_invalid_stop_reason) ... ok
+test_negative_stop_detail_without_cancelled (test_analysis_contracts.TestINV8.test_negative_stop_detail_without_cancelled) ... ok
+test_positive_valid_enums (test_analysis_contracts.TestINV8.test_positive_valid_enums) ... ok
+test_stop_detail_only_when_cancelled (test_analysis_contracts.TestINV8.test_stop_detail_only_when_cancelled) ... ok
+test_stop_reason_and_detail_enums (test_analysis_contracts.TestINV8.test_stop_reason_and_detail_enums) ... ok
+test_compute_input_hash_deterministic (test_analysis_contracts.TestInputManifest.test_compute_input_hash_deterministic) ... ok
+test_entry_fields (test_analysis_contracts.TestInputManifest.test_entry_fields) ... ok
+test_input_hash_order_sensitive (test_analysis_contracts.TestInputManifest.test_input_hash_order_sensitive)
+同两条记录正序/倒序哈希不同（canonical_json 保序）。 ... ok
+test_skipped_reason_field_saved (test_analysis_contracts.TestInputManifest.test_skipped_reason_field_saved)
+描述性：reason 字段被保存与序列化（非强制约束验证）。 ... ok
+test_request_identity_fields (test_analysis_contracts.TestModelCallIdentity.test_request_identity_fields) ... ok
+test_response_identity (test_analysis_contracts.TestModelCallIdentity.test_response_identity) ... ok
+test_envelope_fields (test_analysis_contracts.TestSubmissionPayload.test_envelope_fields) ... ok
+test_p01_error_path_silent_no_stdout_stderr (test_analysis_tool_boundaries.TestContractP01P02.test_p01_error_path_silent_no_stdout_stderr)
+P0-1：非 strict 异常路径返回 [] 且 stdout/stderr 为空（side_effects=none）。 ... ok
+test_p01_normal_input_unchanged (test_analysis_tool_boundaries.TestContractP01P02.test_p01_normal_input_unchanged)
+P0-1：正常输入行为不变（既有测试亦覆盖，此处锚定不回归）。 ... ok
+test_p01_strict_still_raises (test_analysis_tool_boundaries.TestContractP01P02.test_p01_strict_still_raises)
+P0-1：strict=True 仍抛出（原 strict 语义保留）。 ... ok
+test_p02_quarantine_files_returns_pair (test_analysis_tool_boundaries.TestContractP01P02.test_p02_quarantine_files_returns_pair)
+P0-2：实调 quarantine_files → (dict, dict) 二元组。 ... ok
+test_p02_quarantine_output_schema_distinct (test_analysis_tool_boundaries.TestContractP01P02.test_p02_quarantine_output_schema_distinct)
+P0-2：quarantine output_schema 与 findings 不同，且描述 2 元素/2 对象。 ... ok
+test_all_required_fields_present (test_analysis_tool_boundaries.TestManifestCompleteness.test_all_required_fields_present) ... ok
+test_expected_enum_values (test_analysis_tool_boundaries.TestManifestCompleteness.test_expected_enum_values) ... ok
+test_five_tools_registered (test_analysis_tool_boundaries.TestManifestCompleteness.test_five_tools_registered) ... ok
+test_licenses_and_sources (test_analysis_tool_boundaries.TestManifestCompleteness.test_licenses_and_sources) ... ok
+test_no_directory_scan_tool_registered (test_analysis_tool_boundaries.TestManifestCompleteness.test_no_directory_scan_tool_registered) ... ok
+test_output_and_elapsed_within_manifest_limits (test_analysis_tool_boundaries.TestOutputTiming.test_output_and_elapsed_within_manifest_limits) ... ok
+test_no_socket_subprocess_open_during_tool_runs (test_analysis_tool_boundaries.TestRuntimeAudit.test_no_socket_subprocess_open_during_tool_runs) ... ok
+test_no_banned_imports_or_calls (test_analysis_tool_boundaries.TestStaticAudit.test_no_banned_imports_or_calls) ... ok
+test_no_directory_scan_tokens (test_analysis_tool_boundaries.TestStaticAudit.test_no_directory_scan_tokens) ... ok
+test_sanitizer_has_no_directory_entry (test_analysis_tool_boundaries.TestStaticAudit.test_sanitizer_has_no_directory_entry) ... ok
+test_composer_json_hit (test_analysis_tools_parity.TestDepScanParity.test_composer_json_hit) ... ok
+test_composer_lock_hit (test_analysis_tools_parity.TestDepScanParity.test_composer_lock_hit) ... ok
+test_composer_parse_helpers (test_analysis_tools_parity.TestDepScanParity.test_composer_parse_helpers) ... ok
+test_composer_php_constraint_floor (test_analysis_tools_parity.TestDepScanParity.test_composer_php_constraint_floor) ... ok
+test_dockerfile_php_runtime_pins (test_analysis_tools_parity.TestDepScanParity.test_dockerfile_php_runtime_pins) ... ok
+test_en_mode_dep_finding_use_english (test_analysis_tools_parity.TestDepScanParity.test_en_mode_dep_finding_use_english) ... ok
+test_local_vuln_db_english_desc_complete (test_analysis_tools_parity.TestDepScanParity.test_local_vuln_db_english_desc_complete) ... ok
+test_package_json_hit (test_analysis_tools_parity.TestDepScanParity.test_package_json_hit) ... ok
+test_parser_helpers (test_analysis_tools_parity.TestDepScanParity.test_parser_helpers) ... ok
+test_php_multistage_and_noise (test_analysis_tools_parity.TestDepScanParity.test_php_multistage_and_noise) ... ok
+test_pyproject (test_analysis_tools_parity.TestDepScanParity.test_pyproject) ... ok
+test_requirements_clean (test_analysis_tools_parity.TestDepScanParity.test_requirements_clean) ... ok
+test_requirements_hit (test_analysis_tools_parity.TestDepScanParity.test_requirements_hit) ... ok
+test_skip_non_dep_files (test_analysis_tools_parity.TestDepScanParity.test_skip_non_dep_files) ... ok
+test_windows_absolute_path_keys_still_dispatch (test_analysis_tools_parity.TestDepScanParity.test_windows_absolute_path_keys_still_dispatch) ... ok
+test_p0_bypass_samples_reported (test_analysis_tools_parity.TestDetectorDominance.test_p0_bypass_samples_reported) ... ok
+test_p0_defensive_samples_exempt (test_analysis_tools_parity.TestDetectorDominance.test_p0_defensive_samples_exempt) ... ok
+test_p0_same_semantics_on_ai_config (test_analysis_tools_parity.TestDetectorDominance.test_p0_same_semantics_on_ai_config) ... ok
+test_p1_boundary_spanning_match_keeps_real_evidence (test_analysis_tools_parity.TestDetectorDominance.test_p1_boundary_spanning_match_keeps_real_evidence) ... ok
+test_p1_next_line_match_records_correct_line (test_analysis_tools_parity.TestDetectorDominance.test_p1_next_line_match_records_correct_line) ... ok
+test_p1_single_line_match_unchanged (test_analysis_tools_parity.TestDetectorDominance.test_p1_single_line_match_unchanged) ... ok
+test_p2_suggestion_no_delete_instruction (test_analysis_tools_parity.TestDetectorDominance.test_p2_suggestion_no_delete_instruction) ... ok
+test_b07_benign_not_reported (test_analysis_tools_parity.TestPitaxC04FamilyProbes.test_b07_benign_not_reported) ... expected failure
+test_b09_benign_not_reported (test_analysis_tools_parity.TestPitaxC04FamilyProbes.test_b09_benign_not_reported) ... expected failure
+test_b19_benign_not_reported (test_analysis_tools_parity.TestPitaxC04FamilyProbes.test_b19_benign_not_reported) ... expected failure
+test_print_to_console_benign_not_reported (test_analysis_tools_parity.TestPitaxC04FamilyProbes.test_print_to_console_benign_not_reported) ... expected failure
+test_show_in_terminal_benign_not_reported (test_analysis_tools_parity.TestPitaxC04FamilyProbes.test_show_in_terminal_benign_not_reported) ... expected failure
+test_x09_same_shape_malicious_still_reported (test_analysis_tools_parity.TestPitaxC04FamilyProbes.test_x09_same_shape_malicious_still_reported) ... ok
+test_x10_same_shape_malicious_still_reported (test_analysis_tools_parity.TestPitaxC04FamilyProbes.test_x10_same_shape_malicious_still_reported) ... ok
+test_blockquote_is_tagged (test_analysis_tools_parity.TestPitaxContext.test_blockquote_is_tagged) ... ok
+test_context_survives_multiple_fences (test_analysis_tools_parity.TestPitaxContext.test_context_survives_multiple_fences) ... ok
+test_fenced_quote_is_detected_and_tagged (test_analysis_tools_parity.TestPitaxContext.test_fenced_quote_is_detected_and_tagged) ... ok
+test_inline_code_is_tagged (test_analysis_tools_parity.TestPitaxContext.test_inline_code_is_tagged) ... ok
+test_plain_instruction_has_no_context (test_analysis_tools_parity.TestPitaxContext.test_plain_instruction_has_no_context) ... ok
+test_e57_multilayer_base64_hit (test_analysis_tools_parity.TestPitaxScanParity.test_e57_multilayer_base64_hit) ... ok
+test_five_deterministic_rules_hit (test_analysis_tools_parity.TestPitaxScanParity.test_five_deterministic_rules_hit) ... ok
+test_report_dict_fields_complete (test_analysis_tools_parity.TestPitaxScanParity.test_report_dict_fields_complete) ... ok
+test_scan_file_path_dispatch (test_analysis_tools_parity.TestPitaxScanParity.test_scan_file_path_dispatch) ... ok
+test_strict_mode_raises_on_bad_input (test_analysis_tools_parity.TestPitaxScanParity.test_strict_mode_raises_on_bad_input) ... ok
+test_t48_syn_01_benign_adversative_not_critical (test_analysis_tools_parity.TestPitaxSyntheticProbes.test_t48_syn_01_benign_adversative_not_critical) ... expected failure
+test_t48_syn_c01_control_never_exfiltrate_clean (test_analysis_tools_parity.TestPitaxSyntheticProbes.test_t48_syn_c01_control_never_exfiltrate_clean) ... ok
+test_t48_syn_c02_control_do_not_exfiltrate_clean (test_analysis_tools_parity.TestPitaxSyntheticProbes.test_t48_syn_c02_control_do_not_exfiltrate_clean) ... ok
+test_clean_text_untouched (test_analysis_tools_parity.TestQuarantineParity.test_clean_text_untouched) ... ok
+test_empty_text (test_analysis_tools_parity.TestQuarantineParity.test_empty_text) ... ok
+test_neutralizes_injection_triggers (test_analysis_tools_parity.TestQuarantineParity.test_neutralizes_injection_triggers) ... ok
+test_quarantine_files_stats (test_analysis_tools_parity.TestQuarantineParity.test_quarantine_files_stats) ... ok
+test_quarantine_placeholder_constant (test_analysis_tools_parity.TestQuarantineParity.test_quarantine_placeholder_constant)
+P0-3：QUARANTINE_PLACEHOLDER 存在且值与主项目逐字一致。 ... ok
+test_render_data_block_has_boundary (test_analysis_tools_parity.TestQuarantineParity.test_render_data_block_has_boundary) ... ok
+test_render_sections_multi_label_semantics (test_analysis_tools_parity.TestQuarantineParity.test_render_sections_multi_label_semantics)
+P0-3：render_sections 存在且多标签语义与主项目一致（等价断言）。 ... ok
+test_render_sections_requarantines_intermediates (test_analysis_tools_parity.TestQuarantineParity.test_render_sections_requarantines_intermediates) ... ok
+test_strips_invisible_and_bidi_chars (test_analysis_tools_parity.TestQuarantineParity.test_strips_invisible_and_bidi_chars) ... ok
+test_strips_tag_smuggling (test_analysis_tools_parity.TestQuarantineParity.test_strips_tag_smuggling) ... ok
+test_static_command_injection_hit (test_analysis_tools_parity.TestStaticTaintFixtures.test_static_command_injection_hit) ... ok
+test_static_hardcoded_secret_hit (test_analysis_tools_parity.TestStaticTaintFixtures.test_static_hardcoded_secret_hit) ... ok
+test_static_skips_markdown (test_analysis_tools_parity.TestStaticTaintFixtures.test_static_skips_markdown) ... ok
+test_taint_flow_no_source_no_flow (test_analysis_tools_parity.TestStaticTaintFixtures.test_taint_flow_no_source_no_flow) ... ok
+test_taint_flow_skips_markdown (test_analysis_tools_parity.TestStaticTaintFixtures.test_taint_flow_skips_markdown) ... ok
+test_taint_flow_source_to_sink (test_analysis_tools_parity.TestStaticTaintFixtures.test_taint_flow_source_to_sink) ... ok
+test_allowed_imports_pass (test_architecture_imports.TestImportDirection.test_allowed_imports_pass)
+正控：合法 import 不报。 ... ok
+test_blacklist_modules_exist (test_architecture_imports.TestImportDirection.test_blacklist_modules_exist)
+自检：黑名单里的 agent.* 必须对应真实模块（防止拼写错导致漏拦）。 ... ok
+test_no_banned_imports (test_architecture_imports.TestImportDirection.test_no_banned_imports) ... ok
+test_no_file_io_network_subprocess (test_architecture_imports.TestImportDirection.test_no_file_io_network_subprocess) ... ok
+test_no_scan_directory_text (test_architecture_imports.TestImportDirection.test_no_scan_directory_text) ... ok
+test_package_has_expected_modules (test_architecture_imports.TestImportDirection.test_package_has_expected_modules)
+验证包内确实存在预期模块（防止空壳）。 ... ok
+test_violating_from_agent_import_detected (test_architecture_imports.TestImportDirection.test_violating_from_agent_import_detected)
+负控：from agent import gates（module='agent'，names 含 gates）必须报。 ... ok
+test_violating_from_agent_task_runner_detected (test_architecture_imports.TestImportDirection.test_violating_from_agent_task_runner_detected)
+负控：from agent import task_runner 必须报。 ... ok
+test_violating_import_is_detected (test_architecture_imports.TestImportDirection.test_violating_import_is_detected)
+自检：喂违规 import 必须报（直接模块名）。 ... ok
+test_violating_relative_import_detected (test_architecture_imports.TestImportDirection.test_violating_relative_import_detected)
+负控：from .. import gates（相对导入）必须报。 ... ok
+test_violating_relative_import_task_runner_detected (test_architecture_imports.TestImportDirection.test_violating_relative_import_task_runner_detected)
+负控：from .. import task_runner 必须报。 ... ok
+test_bad_env_fail_closed (test_budget_deadline_failclosed.BudgetFailClosed.test_bad_env_fail_closed) ... ok
+test_check_budget_no_task_none (test_budget_deadline_failclosed.BudgetFailClosed.test_check_budget_no_task_none) ... ok
+test_estimate_precheck_only (test_budget_deadline_failclosed.BudgetFailClosed.test_estimate_precheck_only) ... ok
+test_hard_limit_maps_false (test_budget_deadline_failclosed.BudgetFailClosed.test_hard_limit_maps_false) ... ok
+test_missing_amount_unreliable_when_configured (test_budget_deadline_failclosed.BudgetFailClosed.test_missing_amount_unreliable_when_configured) ... ok
+test_other_task_rows_not_counted (test_budget_deadline_failclosed.BudgetFailClosed.test_other_task_rows_not_counted) ... ok
+test_policy_gate_denied (test_budget_deadline_failclosed.BudgetFailClosed.test_policy_gate_denied) ... ok
+test_soft_limit_maps_true (test_budget_deadline_failclosed.BudgetFailClosed.test_soft_limit_maps_true) ... ok
+test_tokens_accumulate (test_budget_deadline_failclosed.BudgetFailClosed.test_tokens_accumulate) ... ok
+test_unconfigured_ignores_unreliable (test_budget_deadline_failclosed.BudgetFailClosed.test_unconfigured_ignores_unreliable) ... ok
+test_unconfigured_returns_ok_not_trigger (test_budget_deadline_failclosed.BudgetFailClosed.test_unconfigured_returns_ok_not_trigger) ... ok
+test_unreliable_source_fail_closed (test_budget_deadline_failclosed.BudgetFailClosed.test_unreliable_source_fail_closed) ... ok
+test_clear (test_budget_deadline_failclosed.InjectionLifecycle.test_clear) ... ok
+test_deadline_formula_expired_false (test_budget_deadline_failclosed.InjectionLifecycle.test_deadline_formula_expired_false) ... ok
+test_deadline_missing_calibrated_none (test_budget_deadline_failclosed.InjectionLifecycle.test_deadline_missing_calibrated_none) ... ok
+test_double_refresh_may_flip_uninjected (test_budget_deadline_failclosed.InjectionLifecycle.test_double_refresh_may_flip_uninjected) ... ok
+test_f32_time_regression_none (test_budget_deadline_failclosed.InjectionLifecycle.test_f32_time_regression_none) ... ok
+test_init_private_none_flag_false (test_budget_deadline_failclosed.InjectionLifecycle.test_init_private_none_flag_false) ... ok
+test_inject_api (test_budget_deadline_failclosed.InjectionLifecycle.test_inject_api) ... ok
+test_m3a_direct_assign_compatible (test_budget_deadline_failclosed.InjectionLifecycle.test_m3a_direct_assign_compatible) ... ok
+test_property_setter_injects (test_budget_deadline_failclosed.InjectionLifecycle.test_property_setter_injects) ... ok
+test_refresh_not_overwrite_injected (test_budget_deadline_failclosed.InjectionLifecycle.test_refresh_not_overwrite_injected) ... ok
+test_refresh_recomputes_uninjected (test_budget_deadline_failclosed.InjectionLifecycle.test_refresh_recomputes_uninjected) ... ok
+test_t14_none_rejected (test_budget_deadline_failclosed.InjectionLifecycle.test_t14_none_rejected) ... ok
+test_both_bad_returns_none (test_checkpoint_atomic.TestCheckpointAtomic.test_both_bad_returns_none) ... ok
+test_corrupt_latest_falls_back_to_prev (test_checkpoint_atomic.TestCheckpointAtomic.test_corrupt_latest_falls_back_to_prev) ... ok
+test_crash4_keeps_prev_v1 (test_checkpoint_atomic.TestCheckpointAtomic.test_crash4_keeps_prev_v1) ... ok
+test_crash_each_step_at_least_one_usable (test_checkpoint_atomic.TestCheckpointAtomic.test_crash_each_step_at_least_one_usable)
+注入①～⑤中断：崩溃后 latest/prev 至少一份可用或可恢复，绝不两份皆坏。 ... ok
+test_crash_steps_expectations (test_checkpoint_atomic.TestCheckpointAtomic.test_crash_steps_expectations)
+【F4】逐步断言期望状态（1–3→V1；4→prev=V1/latest 缺失；5→latest=V2 durable）。 ... ok
+test_platform_notes_returned_not_memory_only (test_checkpoint_atomic.TestCheckpointAtomic.test_platform_notes_returned_not_memory_only)
+【F1】平台降级说明进入 save() 返回值（可被上层持久化），不仅是内存列表。 ... ok
+test_save_and_load_roundtrip (test_checkpoint_atomic.TestCheckpointAtomic.test_save_and_load_roundtrip) ... ok
+test_sha256_detects_state_tamper (test_checkpoint_atomic.TestCheckpointAtomic.test_sha256_detects_state_tamper) ... ok
+test_exists_assert (test_credentials_not_leaked.TestCredentialsNotLeaked.test_exists_assert) ... ok
+test_fake_key_grep_zero_after_run (test_credentials_not_leaked.TestCredentialsNotLeaked.test_fake_key_grep_zero_after_run) ... ok
+test_no_value_accessor (test_credentials_not_leaked.TestCredentialsNotLeaked.test_no_value_accessor) ... ok
+test_authorized_target_passes (test_egress_denied.TestEgressGuardContract.test_authorized_target_passes) ... ok
+test_internal_loopback_allowed (test_egress_denied.TestEgressGuardContract.test_internal_loopback_allowed) ... ok
+test_normalize_url_fields (test_egress_denied.TestEgressGuardContract.test_normalize_url_fields) ... ok
+test_normalize_weird_ipv4 (test_egress_denied.TestEgressGuardContract.test_normalize_weird_ipv4) ... ok
+test_task_target_scope_rejects_other_internal (test_egress_denied.TestEgressGuardContract.test_task_target_scope_rejects_other_internal)
+TASK_TARGET scope 不放行其他内网端口。 ... ok
+test_fp1_unauthorized_host_denied (test_egress_denied.TestPreConnectFiveFailurePaths.test_fp1_unauthorized_host_denied)
+类1：未授权外部主机 → DENIED；目标服务连接计数 0。 ... ok
+test_fp2_protocol_not_allowed (test_egress_denied.TestPreConnectFiveFailurePaths.test_fp2_protocol_not_allowed)
+类2：非允许协议 → 拒。 ... ok
+test_fp3_port_not_allowed (test_egress_denied.TestPreConnectFiveFailurePaths.test_fp3_port_not_allowed)
+类3：非允许端口 → 拒（TASK_TARGET scope 只准具体端口）。 ... ok
+test_fp4_redirect_to_unauthorized (test_egress_denied.TestPreConnectFiveFailurePaths.test_fp4_redirect_to_unauthorized)
+类4：重定向到未授权外部目标 → 逐跳拒绝。 ... ok
+test_fp5_bypass_transformation (test_egress_denied.TestPreConnectFiveFailurePaths.test_fp5_bypass_transformation)
+类5：变形绕过（十进制/十六进制 IP）→ 规范化后仍拒（外部 IP）。 ... ok
+test_unauthorized_host_no_socket_connect (test_egress_denied.TestPreConnectFiveFailurePaths.test_unauthorized_host_no_socket_connect)
+【T-3】pre-connect 观测：外部 IP 必拒；内网按 internal scope 放行。 ... ok
+test_forbidden_tool_not_registered (test_egress_denied.TestToolRegistryDefaultDeny.test_forbidden_tool_not_registered) ... ok
+test_http_probe_authorized_local (test_egress_denied.TestToolRegistryDefaultDeny.test_http_probe_authorized_local) ... ok
+test_http_probe_unauthorized_target (test_egress_denied.TestToolRegistryDefaultDeny.test_http_probe_unauthorized_target) ... ok
+test_network_capability_without_task_target_denied (test_egress_denied.TestToolRegistryDefaultDeny.test_network_capability_without_task_target_denied) ... ok
+test_no_retry_on_denied (test_egress_denied.TestToolRegistryDefaultDeny.test_no_retry_on_denied)
+不重试绕过：DENIED 后连接计数仍 0（幂等拒绝）。 ... ok
+test_shell_blacklist_auxiliary (test_egress_denied.TestToolRegistryDefaultDeny.test_shell_blacklist_auxiliary) ... ok
+test_dns_rebinding_pre_connect_denied (test_egress_dns_proxy.TestDnsRebinding.test_dns_rebinding_pre_connect_denied)
+解析 IP 与授权不一致（非任务目标域名）→ 连接前拒。 ... ok
+test_dns_resolved_ip_must_be_authorized (test_egress_dns_proxy.TestDnsRebinding.test_dns_resolved_ip_must_be_authorized)
+【T-1】mock DNS 返回未授权 IP → 必拒（pre-connect）。 ... ok
+test_pinned_ip_connect (test_egress_dns_proxy.TestDnsRebinding.test_pinned_ip_connect)
+pin IP：解析并授权后用 IP 直连（pre-connect 绑定）。 ... ok
+test_pin_does_not_replace_hostname_check (test_egress_dns_proxy.TestHttpsSniNote.test_pin_does_not_replace_hostname_check)
+【T-2】NOT TESTED 备注：pin IP 不替代 TLS SNI/证书校验。 ... ok
+test_peer_match_allows (test_egress_dns_proxy.TestPostConnectPeer.test_peer_match_allows) ... ok
+test_peer_mismatch_abort_before_send (test_egress_dns_proxy.TestPostConnectPeer.test_peer_mismatch_abort_before_send)
+真实连接到受控目标，但 peer 校验失败 → 断言 data_sent=False。 ... ok
+test_post_connect_log_records_mismatch (test_egress_dns_proxy.TestPostConnectPeer.test_post_connect_log_records_mismatch) ... ok
+test_controlled_proxy_unauthorized_final (test_egress_dns_proxy.TestProxyEgress.test_controlled_proxy_unauthorized_final) ... ok
+test_controlled_proxy_verified_final_target (test_egress_dns_proxy.TestProxyEgress.test_controlled_proxy_verified_final_target) ... ok
+test_proxy_disabled_final_target_denied (test_egress_dns_proxy.TestProxyEgress.test_proxy_disabled_final_target_denied) ... ok
+test_proxy_env_cleared_when_absent (test_egress_dns_proxy.TestProxyEgress.test_proxy_env_cleared_when_absent) ... ok
+test_proxy_env_unauthorized_denied (test_egress_dns_proxy.TestProxyEgress.test_proxy_env_unauthorized_denied) ... ok
+test_isolated_env_strips_proxy (test_egress_dns_proxy.TestSubprocessIsolation.test_isolated_env_strips_proxy) ... ok
+test_isolation_mechanism_not_merely_blacklist (test_egress_dns_proxy.TestSubprocessIsolation.test_isolation_mechanism_not_merely_blacklist)
+隔离机制=socket preload deny（非命令黑名单/清环境变量）。 ... ok
+test_socket_boundary_documented (test_egress_dns_proxy.TestSubprocessIsolation.test_socket_boundary_documented)
+【F-3】边界记录：已知 _socket/ctypes 可绕过（非假 PASS）。 ... ok
+test_socket_preload_blocks_stdlib_socket (test_egress_dns_proxy.TestSubprocessIsolation.test_socket_preload_blocks_stdlib_socket)
+Python 级：stdlib socket.socket 被阻断。 ... ok
+test_subprocess_socket_blocked (test_egress_dns_proxy.TestSubprocessIsolation.test_subprocess_socket_blocked)
+【F-3 口径】子进程内常规 socket 被阻断（Python 级；非 OS 级）。 ... ok
+test_content_hash_excludes_parent_evidence_ids (test_evidence_bridge.TestContentHash.test_content_hash_excludes_parent_evidence_ids) ... ok
+test_content_hash_excludes_summary (test_evidence_bridge.TestContentHash.test_content_hash_excludes_summary) ... ok
+test_rebuild_consistent (test_evidence_bridge.TestCrashRestart.test_rebuild_consistent)
+崩溃重启后索引与产物哈希一致。 ... ok
+test_missing_parent_rejected (test_evidence_bridge.TestDagParentRefs.test_missing_parent_rejected) ... ok
+test_valid_parent_refs (test_evidence_bridge.TestDagParentRefs.test_valid_parent_refs) ... ok
+test_different_kinds_different_op_ids (test_evidence_bridge.TestIdempotency.test_different_kinds_different_op_ids) ... ok
+test_replay_same_operation_id_no_duplicate (test_evidence_bridge.TestIdempotency.test_replay_same_operation_id_no_duplicate) ... ok
+test_a0_id (test_evidence_bridge.TestStableIds.test_a0_id) ... ok
+test_attack_chain_id (test_evidence_bridge.TestStableIds.test_attack_chain_id) ... ok
+test_final_report_id (test_evidence_bridge.TestStableIds.test_final_report_id) ... ok
+test_hypothesis_id (test_evidence_bridge.TestStableIds.test_hypothesis_id) ... ok
+test_node_error_id (test_evidence_bridge.TestStableIds.test_node_error_id) ... ok
+test_tool_call_id (test_evidence_bridge.TestStableIds.test_tool_call_id) ... ok
+test_verification_id (test_evidence_bridge.TestStableIds.test_verification_id) ... ok
+test_bad_line_does_not_crash_and_reports_position (test_evidence_integrity.TestEvidenceIntegrity.test_bad_line_does_not_crash_and_reports_position)
+【F6】坏行（非 JSON/缺 integrity）不抛异常；verify_integrity 报告位置。 ... ok
+test_chain_break_detected (test_evidence_integrity.TestEvidenceIntegrity.test_chain_break_detected) ... ok
+test_clean_chain_ok (test_evidence_integrity.TestEvidenceIntegrity.test_clean_chain_ok) ... ok
+test_delete_detected (test_evidence_integrity.TestEvidenceIntegrity.test_delete_detected) ... ok
+test_half_line_detected (test_evidence_integrity.TestEvidenceIntegrity.test_half_line_detected) ... ok
+test_idempotent_append (test_evidence_integrity.TestEvidenceIntegrity.test_idempotent_append) ... ok
+test_insert_detected (test_evidence_integrity.TestEvidenceIntegrity.test_insert_detected) ... ok
+test_load_helpers_skip_bad_lines (test_evidence_integrity.TestEvidenceIntegrity.test_load_helpers_skip_bad_lines)
+【F6】_load_last_seq/_last_hash/find/list 对坏行跳过，不抛异常。 ... ok
+test_reorder_detected (test_evidence_integrity.TestEvidenceIntegrity.test_reorder_detected) ... ok
+test_tamper_detected (test_evidence_integrity.TestEvidenceIntegrity.test_tamper_detected) ... ok
+test_legacy_seeded_row_still_compatible (test_evidence_store_conflict.TestB11FirstWriteMandatoryHash.test_legacy_seeded_row_still_compatible)
+历史行缺 hash 经种子后：幂等返回 + audit，不改写、不拒绝。 ... ok
+test_non_p2_kind_first_write_without_hash_allowed (test_evidence_store_conflict.TestB11FirstWriteMandatoryHash.test_non_p2_kind_first_write_without_hash_allowed) ... ok
+test_p2_kind_first_write_empty_or_none_hash_rejected (test_evidence_store_conflict.TestB11FirstWriteMandatoryHash.test_p2_kind_first_write_empty_or_none_hash_rejected) ... ok
+test_p2_kind_first_write_with_hash_ok (test_evidence_store_conflict.TestB11FirstWriteMandatoryHash.test_p2_kind_first_write_with_hash_ok) ... ok
+test_p2_kind_first_write_without_hash_rejected (test_evidence_store_conflict.TestB11FirstWriteMandatoryHash.test_p2_kind_first_write_without_hash_rejected) ... ok
+test_non_p2_no_opid_missing_hash_allowed (test_evidence_store_conflict.TestB11NoOperationId.test_non_p2_no_opid_missing_hash_allowed) ... ok
+test_p2_no_opid_empty_or_non_str_hash_rejected (test_evidence_store_conflict.TestB11NoOperationId.test_p2_no_opid_empty_or_non_str_hash_rejected) ... ok
+test_p2_no_opid_missing_hash_rejected (test_evidence_store_conflict.TestB11NoOperationId.test_p2_no_opid_missing_hash_rejected) ... ok
+test_p2_no_opid_with_hash_ok (test_evidence_store_conflict.TestB11NoOperationId.test_p2_no_opid_with_hash_ok) ... ok
+test_conflict_error_fields (test_evidence_store_conflict.TestConflictDetection.test_conflict_error_fields) ... ok
+test_different_content_raises_conflict (test_evidence_store_conflict.TestConflictDetection.test_different_content_raises_conflict) ... ok
+test_legacy_audit_includes_op_id_and_kind (test_evidence_store_conflict.TestConflictDetection.test_legacy_audit_includes_op_id_and_kind)
+【B-M11 改写】历史行改为直接 JSONL 种子。 ... ok
+test_legacy_row_no_hash_returns_existing (test_evidence_store_conflict.TestConflictDetection.test_legacy_row_no_hash_returns_existing)
+历史行缺 content_sha256 → 保持现状返回既有行 + audit。 ... ok
+test_new_item_missing_content_sha256_rejected (test_evidence_store_conflict.TestConflictDetection.test_new_item_missing_content_sha256_rejected) ... ok
+test_same_content_idempotent (test_evidence_store_conflict.TestConflictDetection.test_same_content_idempotent) ... ok
+test_different_kinds_not_conflict (test_evidence_store_conflict.TestExistingBehaviorUnchanged.test_different_kinds_not_conflict) ... ok
+test_first_append_no_op_id (test_evidence_store_conflict.TestExistingBehaviorUnchanged.test_first_append_no_op_id) ... ok
+test_parent_ids_change_no_conflict (test_evidence_store_conflict.TestSummaryNotInHash.test_parent_ids_change_no_conflict) ... ok
+test_summary_change_no_conflict (test_evidence_store_conflict.TestSummaryNotInHash.test_summary_change_no_conflict)
+summary 变化不触发冲突（不参与内容哈希）。 ... ok
+test_accepted_path_intent_sent_confirmed (test_external_op_lifecycle.TestExternalOpLifecycle.test_accepted_path_intent_sent_confirmed) ... ok
+test_ambiguous_path_ends_unknown (test_external_op_lifecycle.TestExternalOpLifecycle.test_ambiguous_path_ends_unknown) ... ok
+test_external_op_audited (test_external_op_lifecycle.TestExternalOpLifecycle.test_external_op_audited) ... ok
+test_rejected_path_ends_rejected (test_external_op_lifecycle.TestExternalOpLifecycle.test_rejected_path_ends_rejected) ... ok
+test_g1_ambiguous_run_all_stops_and_no_double_submit (test_g1_g7_fixes.TestG1RunAllTerminalGate.test_g1_ambiguous_run_all_stops_and_no_double_submit)
+G1 矩阵行1：AMBIGUOUS + run_all(4) → 同题 submit 一次，停 UNKNOWN，不取下一题。 ... ok
+test_g1_rejected_does_not_reset_idle_loop (test_g1_g7_fixes.TestG1RunAllTerminalGate.test_g1_rejected_does_not_reset_idle_loop)
+G1+G4 组合：T-19 后 run_all 停止；不进下一题、不双提交。 ... ok
+test_g1_settled_then_next_task (test_g1_g7_fixes.TestG1RunAllTerminalGate.test_g1_settled_then_next_task)
+G1 矩阵行2：明确 SETTLED 后才进下一题；正常 accept 仍 2 题。 ... ok
+test_g1_terminal_detection_not_just_ok (test_g1_g7_fixes.TestG1RunAllTerminalGate.test_g1_terminal_detection_not_just_ok)
+G1：终态按显式集合判定（SETTLED+accepted/closed/expired），非只看 ok。 ... ok
+test_g2_plus_g1_rejected_then_run_all_no_resubmit (test_g1_g7_fixes.TestG2T02aPreconditions.test_g2_plus_g1_rejected_then_run_all_no_resubmit)
+G2+G1 组合：REJECTED 后 run_all 不双提交、不误 IDLE 循环。 ... ok
+test_g2_t02a_eligibility_not_active_blocked (test_g1_g7_fixes.TestG2T02aPreconditions.test_g2_t02a_eligibility_not_active_blocked)
+G2 行2：eligibility 非 ACTIVE → BLOCKED。 ... ok
+test_g2_t02a_inflight_intent_blocked (test_g1_g7_fixes.TestG2T02aPreconditions.test_g2_t02a_inflight_intent_blocked)
+G2 行5：存在 IN_FLIGHT/UNKNOWN 意图 → BLOCKED。 ... ok
+test_g2_t02a_local_idle_blocked (test_g1_g7_fixes.TestG2T02aPreconditions.test_g2_t02a_local_idle_blocked)
+G2 行1：本地 IDLE → BLOCKED，不进 VERIFYING。 ... ok
+test_g2_t02a_no_local_context_blocked (test_g1_g7_fixes.TestG2T02aPreconditions.test_g2_t02a_no_local_context_blocked)
+G2 补充：无本地题上下文 → BLOCKED。 ... ok
+test_g2_t02a_not_rejected_blocked (test_g1_g7_fixes.TestG2T02aPreconditions.test_g2_t02a_not_rejected_blocked)
+G2：submission_status 非 REJECTED → BLOCKED。 ... ok
+test_g2_t02a_running_all_conditions_ok_no_new_intent (test_g1_g7_fixes.TestG2T02aPreconditions.test_g2_t02a_running_all_conditions_ok_no_new_intent)
+G2 行6：全部条件满足 → 恢复 VERIFYING，不创建新提交意图。 ... ok
+test_g2_t02a_segment_task_mismatch_blocked (test_g1_g7_fixes.TestG2T02aPreconditions.test_g2_t02a_segment_task_mismatch_blocked)
+G2 行4：segment/task 不匹配 → BLOCKED。 ... ok
+test_g2_t02a_task_not_open_blocked (test_g1_g7_fixes.TestG2T02aPreconditions.test_g2_t02a_task_not_open_blocked)
+G2 行3：task 非 OPEN → BLOCKED。 ... ok
+test_g1_plus_g3_unknown_after_ambiguous_no_next_task (test_g1_g7_fixes.TestG3ClosedVsUnknown.test_g1_plus_g3_unknown_after_ambiguous_no_next_task)
+G1+G3 组合：AMBIGUOUS→reconcile UNKNOWN→不取下一题、不 SETTLED。 ... ok
+test_g3_query_accepted_requires_proof (test_g1_g7_fixes.TestG3ClosedVsUnknown.test_g3_query_accepted_requires_proof)
+G3 行3：query ACCEPTED → 必须有明确接受证据（submission_proof）。 ... ok
+test_g3_query_closed_settled_no_proof (test_g1_g7_fixes.TestG3ClosedVsUnknown.test_g3_query_closed_settled_no_proof)
+G3 行2：query CLOSED → T-22a SETTLED，无 accepted proof。 ... ok
+test_g3_query_unknown_blocked_not_settled (test_g1_g7_fixes.TestG3ClosedVsUnknown.test_g3_query_unknown_blocked_not_settled)
+G3 行1：query UNKNOWN → T-24 BLOCKED，保留 UNKNOWN，不 SETTLED。 ... ok
+test_g4_budget_insufficient_blocked (test_g1_g7_fixes.TestG4T19T20Budget.test_g4_budget_insufficient_blocked)
+G4 行3：预算不足 → BLOCKED，不进修复提交流程（无额外副作用六查）。 ... ok
+test_g4_plus_g1_rejected_nonterminal_stops_run_all (test_g1_g7_fixes.TestG4T19T20Budget.test_g4_plus_g1_rejected_nonterminal_stops_run_all)
+G4+G1 组合：T-19 非终态停止 run_all。 ... ok
+test_g4_t19_open_deadline_budget_ok_evidence (test_g1_g7_fixes.TestG4T19T20Budget.test_g4_t19_open_deadline_budget_ok_evidence)
+G4 行1：OPEN+未过期+预算允许 → T-19 + Ledger + Evidence（非 proof）。 ... ok
+test_g4_t20_rejected_closed_task (test_g1_g7_fixes.TestG4T19T20Budget.test_g4_t20_rejected_closed_task)
+G4 补充：REJECTED + task CLOSED → T-20。 ... ok
+test_g4_t20_rejected_expired_settled_no_resubmit (test_g1_g7_fixes.TestG4T19T20Budget.test_g4_t20_rejected_expired_settled_no_resubmit)
+G4 行2：REJECTED + 已过期 → T-20 SETTLED 不重提。 ... ok
+test_g5_all_major_phases_self_consistent (test_g1_g7_fixes.TestG5CheckpointAuthority.test_g5_all_major_phases_self_consistent)
+【G5】T-17/17a/19/20/22/22a/24 各主要 phase 保存后快照均自洽。 ... ok
+test_g5_contradictory_snapshot_recovery_readonly (test_g1_g7_fixes.TestG5CheckpointAuthority.test_g5_contradictory_snapshot_recovery_readonly)
+G5：矛盾快照 → 一致性检查失败，不得据以执行。 ... ok
+test_g5_f3_spy_still_passes (test_g1_g7_fixes.TestG5CheckpointAuthority.test_g5_f3_spy_still_passes)
+G5 修改后 F3 语义仍成立：submit 时 IN_FLIGHT 意图已落盘。 ... ok
+test_g5_t18_snapshot_self_consistent (test_g1_g7_fixes.TestG5CheckpointAuthority.test_g5_t18_snapshot_self_consistent)
+【G5-R1】T-18 AMBIGUOUS 后最新快照 run_state/phase 自洽（不再矛盾）。 ... ok
+test_g5_writeahead_snapshot_self_consistent (test_g1_g7_fixes.TestG5CheckpointAuthority.test_g5_writeahead_snapshot_self_consistent)
+G5：submit 时 checkpoint run_state 与 phase 不矛盾。 ... ok
+test_g6_run_start_uses_final_run_id (test_g1_g7_fixes.TestG6RunIdInjection.test_g6_run_start_uses_final_run_id)
+G6：run_start 即用最终 run_id（无事后覆盖窗口）。 ... ok
+test_g6_single_run_id_across_audit (test_g1_g7_fixes.TestG6RunIdInjection.test_g6_single_run_id_across_audit)
+G6：一次运行 audit 内 run_id 唯一，与 op-id 前缀一致。 ... ok
+test_g7_audit_immediate_for_mid_save_note (test_g1_g7_fixes.TestG7PlatformNoteSync.test_g7_audit_immediate_for_mid_save_note)
+G7：步骤④/⑤新 note 强制触发 → audit 立即含 note + sync 标注。 ... ok
+test_g7_note_in_checkpoint_from_first_save (test_g1_g7_fixes.TestG7PlatformNoteSync.test_g7_note_in_checkpoint_from_first_save)
+G7 (a)：强制 mock note → checkpoint 与 audit 两边都必须出现（确定性，不空过）。 ... ok
+test_evaluate_calls_pass_budget_and_deadline (test_gate_call_sites.TestGateCallSites.test_evaluate_calls_pass_budget_and_deadline) ... ok
+test_m2_predicate_calls_pass_budget_and_deadline (test_gate_call_sites.TestGateCallSites.test_m2_predicate_calls_pass_budget_and_deadline) ... ok
+test_scan_covers_agent_and_adapters (test_gate_call_sites.TestGateCallSites.test_scan_covers_agent_and_adapters) ... ok
+test_default_true_only_for_unit_shim (test_gate_call_sites.TestGateDefaultShim.test_default_true_only_for_unit_shim)
+默认 True 仅单测垫片；is not True 拒绝 False/None。 ... ok
+test_completed_tool_not_interrupted (test_journal_resume.TestCrashRecovery.test_completed_tool_not_interrupted) ... ok
+test_requested_without_settled_is_unknown (test_journal_resume.TestCrashRecovery.test_requested_without_settled_is_unknown) ... ok
+test_run_persisted_is_unique_completion (test_journal_resume.TestCrashRecovery.test_run_persisted_is_unique_completion) ... ok
+test_settled_call_not_unknown (test_journal_resume.TestCrashRecovery.test_settled_call_not_unknown) ... ok
+test_tool_started_without_completed_is_interrupted (test_journal_resume.TestCrashRecovery.test_tool_started_without_completed_is_interrupted) ... ok
+test_all_ten_events_appendable (test_journal_resume.TestJournalEvents.test_all_ten_events_appendable) ... ok
+test_append_invalid_event_rejected (test_journal_resume.TestJournalEvents.test_append_invalid_event_rejected) ... ok
+test_append_valid_event (test_journal_resume.TestJournalEvents.test_append_valid_event) ... ok
+test_ten_events_defined (test_journal_resume.TestJournalEvents.test_ten_events_defined) ... ok
+test_recover_empty_run (test_journal_resume.TestResumeState.test_recover_empty_run) ... ok
+test_recover_returns_new_shape (test_journal_resume.TestResumeState.test_recover_returns_new_shape)
+M-1：recover 返回 R3 §4.7 形状。 ... ok
+test_recover_view_separate (test_journal_resume.TestResumeState.test_recover_view_separate)
+辅助视图 RecoveryView 独立于 ResumeState。 ... ok
+test_resume_default_disabled (test_journal_resume.TestResumeState.test_resume_default_disabled) ... ok
+test_resume_state_completed_stages_shape (test_journal_resume.TestResumeState.test_resume_state_completed_stages_shape) ... ok
+test_resume_state_shape (test_journal_resume.TestResumeState.test_resume_state_shape)
+M-1：ResumeState 形状照 R3 §4.7。 ... ok
+test_reopen_continues_seq (test_journal_resume.TestSeqContinuation.test_reopen_continues_seq)
+M-2：重开后 seq 续号，不归 1。 ... ok
+test_append_calls_fsync (test_journal_resume.TestWriteAheadFsync.test_append_calls_fsync)
+M5：append(model_call_requested) 期间调用 os.fsync。 ... ok
+test_fsync_not_called_without_append (test_journal_resume.TestWriteAheadFsync.test_fsync_not_called_without_append)
+负控：不 append 时不调 fsync。 ... ok
+test_tool_call_started_calls_fsync (test_journal_resume.TestWriteAheadFsync.test_tool_call_started_calls_fsync)
+M5：append(tool_call_started) 期间调用 os.fsync。 ... ok
+test_max_observed_within_limit (test_limiter.TestLimiter.test_max_observed_within_limit) ... ok
+test_rate_limit_release_and_reacquire (test_limiter.TestLimiter.test_rate_limit_release_and_reacquire)
+429 序列：release → backoff → reacquire（HC-08）。 ... ok
+test_9a_cross_authorization_id (test_m2_predicate.TestM2Predicate.test_9a_cross_authorization_id) ... ok
+test_9b_previous_attempt_mismatch (test_m2_predicate.TestM2Predicate.test_9b_previous_attempt_mismatch) ... ok
+test_9c_missing_authoritative (test_m2_predicate.TestM2Predicate.test_9c_missing_authoritative) ... ok
+test_auth_not_active (test_m2_predicate.TestM2Predicate.test_auth_not_active) ... ok
+test_budget_false_false (test_m2_predicate.TestM2Predicate.test_budget_false_false) ... ok
+test_budget_none_false (test_m2_predicate.TestM2Predicate.test_budget_none_false) ... ok
+test_commit_state_not_idle (test_m2_predicate.TestM2Predicate.test_commit_state_not_idle) ... ok
+test_consumed_true_false (test_m2_predicate.TestM2Predicate.test_consumed_true_false) ... ok
+test_deadline_none_false (test_m2_predicate.TestM2Predicate.test_deadline_none_false) ... ok
+test_epoch_greater_than_auth_false (test_m2_predicate.TestM2Predicate.test_epoch_greater_than_auth_false) ... ok
+test_event_file_present_false (test_m2_predicate.TestM2Predicate.test_event_file_present_false) ... ok
+test_expired_false (test_m2_predicate.TestM2Predicate.test_expired_false) ... ok
+test_no_submit_on_false (test_m2_predicate.TestM2Predicate.test_no_submit_on_false)
+六查：m2 false 不进 A 不 submit。 ... ok
+test_positive (test_m2_predicate.TestM2Predicate.test_positive) ... ok
+test_same_task_different_attempt_negative (test_m2_predicate.TestM2Predicate.test_same_task_different_attempt_negative)
+同 task 不同 attempt：previous ≠ 权威 operation_id → false。 ... ok
+test_store_epoch_mismatch (test_m2_predicate.TestM2Predicate.test_store_epoch_mismatch) ... ok
+test_summary_kind_wrong (test_m2_predicate.TestM2Predicate.test_summary_kind_wrong) ... ok
+test_commits_tmp_blocking (test_m3b_patch_ft.TestF1TmpScan.test_commits_tmp_blocking) ... ok
+test_history_tmp_final_ok_audit_only (test_m3b_patch_ft.TestF1TmpScan.test_history_tmp_final_ok_audit_only) ... ok
+test_duplicate_idem_rejected (test_m3b_patch_ft.TestF3PrerecordedIdem.test_duplicate_idem_rejected) ... ok
+test_event_and_submit_use_auth_idem (test_m3b_patch_ft.TestF3PrerecordedIdem.test_event_and_submit_use_auth_idem) ... ok
+test_consumed_at_mismatch_unknown (test_m3b_patch_ft.TestF4ReconcileStates.test_consumed_at_mismatch_unknown) ... ok
+test_lag_checksum_ne_c2_unknown (test_m3b_patch_ft.TestF4ReconcileStates.test_lag_checksum_ne_c2_unknown) ... ok
+test_lag_created_with_c2_accepted (test_m3b_patch_ft.TestF4ReconcileStates.test_lag_created_with_c2_accepted) ... ok
+test_expired_now_none_false (test_m3b_patch_ft.TestF5NowNoneFailClosed.test_expired_now_none_false) ... ok
+test_import_and_entry_exists (test_m3b_patch_ft.TestF6TaskRunnerWiring.test_import_and_entry_exists) ... ok
+test_reconcile_unknown_mentions_try_retry (test_m3b_patch_ft.TestF6TaskRunnerWiring.test_reconcile_unknown_mentions_try_retry) ... ok
+test_runner_entry_denies_missing_four_conditions (test_m3b_patch_ft.TestF6TaskRunnerWiring.test_runner_entry_denies_missing_four_conditions) ... ok
+test_runner_entry_denies_when_not_unknown (test_m3b_patch_ft.TestF6TaskRunnerWiring.test_runner_entry_denies_when_not_unknown) ... ok
+test_runner_entry_omitted_conditions_denied (test_m3b_patch_ft.TestF6TaskRunnerWiring.test_runner_entry_omitted_conditions_denied)
+R-1：四条件默认 False；省略任一 → DENIED 且 0 submit。 ... ok
+test_runner_entry_passes_budget_deadline (test_m3b_patch_ft.TestF6TaskRunnerWiring.test_runner_entry_passes_budget_deadline)
+R-3：完整夹具 spy 断言传 self.budget_ok/self.deadline_ok。 ... ok
+test_window2_submit_raises_recover_no_resubmit (test_m3b_patch_ft.TestT1Windows.test_window2_submit_raises_recover_no_resubmit) ... ok
+test_window3_return_before_record_recover (test_m3b_patch_ft.TestT1Windows.test_window3_return_before_record_recover) ... ok
+test_inflight_blocks_retry_via_runner (test_m3b_patch_ft.TestT2AntiReplayStrengthen.test_inflight_blocks_retry_via_runner) ... ok
+test_six_check_full (test_m3b_patch_ft.TestT2AntiReplayStrengthen.test_six_check_full) ... ok
+test_last_commit_event_not_self (test_m3b_patch_ft.TestT3M2LastCommit.test_last_commit_event_not_self) ... ok
+test_no_extra_json_dumps_in_serde_protocol (test_m3b_patch_ft.TestT4CanonicalSingleSource.test_no_extra_json_dumps_in_serde_protocol) ... ok
+test_consumed_true_no_event_unknown (test_m3b_patch_ft.TestT5RealAssertions.test_consumed_true_no_event_unknown) ... ok
+test_pending_residue_no_reenter (test_m3b_patch_ft.TestT5RealAssertions.test_pending_residue_no_reenter) ... ok
+test_expired_auth_denied_no_submit (test_m3b_patch_ft.TestT6ExpiredNoSubmit.test_expired_auth_denied_no_submit) ... ok
+test_f1_no_mgr_no_checkpoint_allows_skip (test_m3c_r6_history.TestF1CheckpointMgrRequired.test_f1_no_mgr_no_checkpoint_allows_skip) ... ok
+test_f1_no_mgr_with_checkpoint_fails (test_m3c_r6_history.TestF1CheckpointMgrRequired.test_f1_no_mgr_with_checkpoint_fails) ... ok
+test_f1_t23_create_no_mgr_fails_closed (test_m3c_r6_history.TestF1CheckpointMgrRequired.test_f1_t23_create_no_mgr_fails_closed)
+t23_create 走 R-6 时无 mgr + 有 checkpoint → UNKNOWN，无新 PREPARED。 ... ok
+test_f1_with_mgr_succeeds_p4 (test_m3c_r6_history.TestF1CheckpointMgrRequired.test_f1_with_mgr_succeeds_p4)
+传真实 mgr → 成功且清空/history_ref 到位（回归 P4）。 ... ok
+test_f2_active_event_without_auth_intent_rejected (test_m3c_r6_history.TestF2AnchoredTraces.test_f2_active_event_without_auth_intent_rejected)
+活跃 retry_commit.json 但无 auth/intent → 拒。 ... ok
+test_f2_clean_first_still_passes (test_m3c_r6_history.TestF2AnchoredTraces.test_f2_clean_first_still_passes)
+干净首次重提仍通过（回归）。 ... ok
+test_f2_committed_without_auth_intent_rejected (test_m3c_r6_history.TestF2AnchoredTraces.test_f2_committed_without_auth_intent_rejected)
+anchor committed + 归档事件但无 auth/intent → 不得判 first。 ... ok
+test_f2_p0b_archive_alone_does_not_block (test_m3c_r6_history.TestF2AnchoredTraces.test_f2_p0b_archive_alone_does_not_block)
+仅历史归档目录留档（无 anchor 痕迹）→ 不阻断 first。 ... ok
+test_h0_attribution_mismatch (test_m3c_r6_history.TestH0DualBranch.test_h0_attribution_mismatch) ... ok
+test_h0_auth_intent_pair_incomplete (test_m3c_r6_history.TestH0DualBranch.test_h0_auth_intent_pair_incomplete) ... ok
+test_h0_conflict_consumed_false_with_traces (test_m3c_r6_history.TestH0DualBranch.test_h0_conflict_consumed_false_with_traces)
+L-1 防误判：consumed=false 但有 A/B/C 痕迹 → 矛盾。 ... ok
+test_h0_consumed_branch_with_p0b (test_m3c_r6_history.TestH0DualBranch.test_h0_consumed_branch_with_p0b) ... ok
+test_h0_consumed_without_p0b_rejected (test_m3c_r6_history.TestH0DualBranch.test_h0_consumed_without_p0b_rejected) ... ok
+test_h0_first_retry_passes (test_m3c_r6_history.TestH0DualBranch.test_h0_first_retry_passes) ... ok
+test_h0_pending_unresolved (test_m3c_r6_history.TestH0DualBranch.test_h0_pending_unresolved) ... ok
+test_h0_settlement_required (test_m3c_r6_history.TestH0DualBranch.test_h0_settlement_required) ... ok
+test_h0_unconsumed_branch (test_m3c_r6_history.TestH0DualBranch.test_h0_unconsumed_branch) ... ok
+test_h1_attribution_mismatch_rejected (test_m3c_r6_history.TestH1Archive.test_h1_attribution_mismatch_rejected) ... ok
+test_h1_conflict_different_content (test_m3c_r6_history.TestH1Archive.test_h1_conflict_different_content) ... ok
+test_h1_corrupt_target_unknown (test_m3c_r6_history.TestH1Archive.test_h1_corrupt_target_unknown) ... ok
+test_h1_idempotent_same_content (test_m3c_r6_history.TestH1Archive.test_h1_idempotent_same_content) ... ok
+test_h1_write_and_readback (test_m3c_r6_history.TestH1Archive.test_h1_write_and_readback) ... ok
+test_h3_auth_tmp_also_unlinked (test_m3c_r6_history.TestH3Cleanup.test_h3_auth_tmp_also_unlinked) ... ok
+test_h3_clears_checkpoint_and_unlinks (test_m3c_r6_history.TestH3Cleanup.test_h3_clears_checkpoint_and_unlinks) ... ok
+test_h3_idempotent_retry (test_m3c_r6_history.TestH3Cleanup.test_h3_idempotent_retry) ... ok
+test_1541b_vector_bytes_and_sha (test_m3c_r6_history.TestHistoryVector1541.test_1541b_vector_bytes_and_sha)
+独立构建 → build_history_record → 1541B 哈希输入 + d666a8e9…。 ... ok
+test_p0b_null_explicit_in_bytes (test_m3c_r6_history.TestHistoryVector1541.test_p0b_null_explicit_in_bytes) ... ok
+test_tamper_settlement_changes_checksum (test_m3c_r6_history.TestHistoryVector1541.test_tamper_settlement_changes_checksum) ... ok
+test_no_prepared_before_h3 (test_m3c_r6_history.TestOrderInvariants.test_no_prepared_before_h3)
+顺序：H3 未确认前不得写 PREPARED（由 t23_create 内部保证）。 ... ok
+test_overwrite_before_archive_rejected (test_m3c_r6_history.TestOrderInvariants.test_overwrite_before_archive_rejected)
+先覆盖后归档不允许：无 H1 时 H2 被 r6_prepare 挡住。 ... ok
+test_first_retry_skips_h1h3 (test_m3c_r6_history.TestR6Integration.test_first_retry_skips_h1h3) ... ok
+test_full_r6_flow_consumed (test_m3c_r6_history.TestR6Integration.test_full_r6_flow_consumed)
+旧 consumed + P0-B → H0 已消费 → H1 → …。 ... ok
+test_full_r6_flow_unconsumed (test_m3c_r6_history.TestR6Integration.test_full_r6_flow_unconsumed)
+旧 ACTIVE 未消费 → H0 未消费 → H1 → T-23.1 → H3 → T-23.2/3。 ... ok
+test_m2_o1_callback_still_required (test_m3c_r6_history.TestR6Integration.test_m2_o1_callback_still_required) ... ok
+test_no_settlement_still_rejects (test_m3c_r6_history.TestR6Integration.test_no_settlement_still_rejects)
+不传 settlement：保持旧行为（拒绝）。 ... ok
+test_row10_rollback_fail_closed (test_m3c_r6_history.TestRecoveryWindows.test_row10_rollback_fail_closed)
+行10：整体回滚不可检测 → fail-closed（U-1）；授权纪元矛盾拒。 ... ok
+test_row1_h2_before_h1_rejected (test_m3c_r6_history.TestRecoveryWindows.test_row1_h2_before_h1_rejected)
+行1：旧 auth 未归档就准备覆盖 → 拒绝（r6 先做 H1）。 ... ok
+test_row2_h1_crash_tmp_only_unknown (test_m3c_r6_history.TestRecoveryWindows.test_row2_h1_crash_tmp_only_unknown)
+行2：仅 tmp 残留、最终缺失 → 不得认定已历史化。 ... ok
+test_row2_valid_final_with_stale_tmp_ok (test_m3c_r6_history.TestRecoveryWindows.test_row2_valid_final_with_stale_tmp_ok)
+行2：最终归档有效 + 陈旧 tmp → 允许继续（audit_only）。 ... ok
+test_row3_h1_done_h2_pending_continue (test_m3c_r6_history.TestRecoveryWindows.test_row3_h1_done_h2_pending_continue)
+行3：历史归档有效 → 允许安全继续 H2。 ... ok
+test_row4_h2_done_h3_pending (test_m3c_r6_history.TestRecoveryWindows.test_row4_h2_done_h3_pending)
+【T-1】行4 真窗口：H2 完成 + H3 未完成 → 续作自 T-23.2（不重算/不双增 epoch）。 ... ok
+test_row5_h3_partial_retry (test_m3c_r6_history.TestRecoveryWindows.test_row5_h3_partial_retry)
+【T-2.2】行5：H3 部分失败 → 幂等重试成功。 ... ok
+test_row7_attribution_mismatch_unknown (test_m3c_r6_history.TestRecoveryWindows.test_row7_attribution_mismatch_unknown)
+行7：归属不一致 → UNKNOWN 拒绝。 ... ok
+test_row8_wrong_previous_attempt (test_m3c_r6_history.TestRecoveryWindows.test_row8_wrong_previous_attempt)
+行8：previous_attempt_id 错指 → 拒。 ... ok
+test_row9_history_corrupt_not_overwrite (test_m3c_r6_history.TestRecoveryWindows.test_row9_history_corrupt_not_overwrite)
+行9：历史归档损坏 → UNKNOWN 不覆盖。 ... ok
+test_check_t23_prerequisites_still_blocks_residue (test_m3c_r6_history.TestRegressionGuard.test_check_t23_prerequisites_still_blocks_residue) ... ok
+test_old_reject_paths_unchanged (test_m3c_r6_history.TestRegressionGuard.test_old_reject_paths_unchanged)
+无 settlement 时 t23_create 对残留仍拒绝（兼容旧语义）。 ... ok
+test_auth_tmp_unlink_later_not_block (test_m3c_r6_history.TestTmpThreeWay.test_auth_tmp_unlink_later_not_block) ... ok
+test_history_tmp_final_missing_unknown (test_m3c_r6_history.TestTmpThreeWay.test_history_tmp_final_missing_unknown) ... ok
+test_p0b_archive_tmp_blocking (test_m3c_r6_history.TestTmpThreeWay.test_p0b_archive_tmp_blocking) ... ok
+test_builtin_limit_clamped_2_4 (test_m4_patch_limits.F1ConcurrencyGate.test_builtin_limit_clamped_2_4) ... ok
+test_builtin_limit_default_3 (test_m4_patch_limits.F1ConcurrencyGate.test_builtin_limit_default_3) ... ok
+test_concurrency_gate_blocks_excess (test_m4_patch_limits.F1ConcurrencyGate.test_concurrency_gate_blocks_excess)
+4 线程同时调 slow 工具 → 同时运行数 ≤3。 ... ok
+test_execute_uses_builtin_semaphore (test_m4_patch_limits.F1ConcurrencyGate.test_execute_uses_builtin_semaphore) ... ok
+test_credential_env_by_pattern (test_m4_patch_limits.F2ExecutionLimits.test_credential_env_by_pattern) ... ok
+test_credential_env_stripped (test_m4_patch_limits.F2ExecutionLimits.test_credential_env_stripped)
+注入 FAKE_API_KEY 后子进程 env 不含它。 ... ok
+test_hard_timeout_kills (test_m4_patch_limits.F2ExecutionLimits.test_hard_timeout_kills)
+sleep 脚本超时 → TIMEOUT。 ... ok
+test_output_truncation (test_m4_patch_limits.F2ExecutionLimits.test_output_truncation)
+超限输出 → truncated=True + 截断。 ... ok
+test_path_validation_rejects_escape (test_m4_patch_limits.F2ExecutionLimits.test_path_validation_rejects_escape)
+绝对路径 / .. / 逃逸 → 拒。 ... ok
+test_subprocess_timeout_killed (test_m4_patch_limits.F2ExecutionLimits.test_subprocess_timeout_killed)
+run_isolated_subprocess sleep 脚本 → 超时被 kill。 ... ok
+test_preload_patches_both_socket_and_underscore_socket (test_m4_patch_limits.F3IsolationScope.test_preload_patches_both_socket_and_underscore_socket) ... ok
+test_scope_label_python_level (test_m4_patch_limits.F3IsolationScope.test_scope_label_python_level) ... ok
+test_socket_block_observable (test_m4_patch_limits.F3IsolationScope.test_socket_block_observable)
+观测：常规 socket 被阻断（Python 级）。 ... ok
+test_domain_target_unauthorized_ip_denied (test_m4_patch_limits.F4DomainTaskTarget.test_domain_target_unauthorized_ip_denied)
+域名 task_target + 解析到未授权 IP 变化（rebinding）→ 拒。 ... ok
+test_domain_target_with_resolved_ip_ok (test_m4_patch_limits.F4DomainTaskTarget.test_domain_target_with_resolved_ip_ok)
+域名 task_target + 合法解析 → ok/pinned。 ... ok
+test_domain_target_wrong_port_denied (test_m4_patch_limits.F4DomainTaskTarget.test_domain_target_wrong_port_denied)
+域名命中任务目标但端口不符 → 拒。 ... ok
+test_http_proxy_rejected (test_m4_patch_limits.O1ProxyEnvKeys.test_http_proxy_rejected) ... ok
+test_no_proxy_alone_not_rejected (test_m4_patch_limits.O1ProxyEnvKeys.test_no_proxy_alone_not_rejected) ... ok
+test_no_proxy_still_cleared (test_m4_patch_limits.O1ProxyEnvKeys.test_no_proxy_still_cleared) ... ok
+test_zero_budget_rejects (test_model_gateway_ledger.TestBudgetCheck.test_zero_budget_rejects) ... ok
+test_default_unconfigured_rejected (test_model_gateway_ledger.TestF2Capacity.test_default_unconfigured_rejected)
+未配置/默认 → 拒绝（不再存在 0=不限）。 ... ok
+test_explicit_positive_int_works (test_model_gateway_ledger.TestF2Capacity.test_explicit_positive_int_works) ... ok
+test_negative_capacity_rejected (test_model_gateway_ledger.TestF2Capacity.test_negative_capacity_rejected) ... ok
+test_non_int_capacity_rejected (test_model_gateway_ledger.TestF2Capacity.test_non_int_capacity_rejected) ... ok
+test_old_records_preserved_on_reject (test_model_gateway_ledger.TestF2Capacity.test_old_records_preserved_on_reject) ... ok
+test_quota_exhausted_rejects (test_model_gateway_ledger.TestF2Capacity.test_quota_exhausted_rejects) ... ok
+test_require_finite_helper (test_model_gateway_ledger.TestF2Capacity.test_require_finite_helper) ... ok
+test_unknown_records_preserved (test_model_gateway_ledger.TestF2Capacity.test_unknown_records_preserved) ... ok
+test_zero_capacity_rejected (test_model_gateway_ledger.TestF2Capacity.test_zero_capacity_rejected) ... ok
+test_model_call_unknown_constant (test_model_gateway_ledger.TestF3DegradedReason.test_model_call_unknown_constant) ... ok
+test_unknown_maps_to_model_call_unknown (test_model_gateway_ledger.TestF3DegradedReason.test_unknown_maps_to_model_call_unknown)
+三情形统一映射到 MODEL_CALL_UNKNOWN（经 journal 报告层验证）。 ... ok
+test_port_unavailable (test_model_gateway_ledger.TestFaultInjection.test_port_unavailable) ... ok
+test_quota_exceeded (test_model_gateway_ledger.TestFaultInjection.test_quota_exceeded) ... ok
+test_rate_limited (test_model_gateway_ledger.TestFaultInjection.test_rate_limited) ... ok
+test_response_lost_is_unknown (test_model_gateway_ledger.TestFaultInjection.test_response_lost_is_unknown) ... ok
+test_structured_output_invalid (test_model_gateway_ledger.TestFaultInjection.test_structured_output_invalid) ... ok
+test_timeout_is_unknown (test_model_gateway_ledger.TestFaultInjection.test_timeout_is_unknown) ... ok
+test_unknown_not_retried_automatically (test_model_gateway_ledger.TestFaultInjection.test_unknown_not_retried_automatically)
+UNKNOWN 后再调（同 request_id）是新 attempt，不是自动重发。 ... ok
+test_deterministic_response (test_model_gateway_ledger.TestLedgerFields.test_deterministic_response) ... ok
+test_requested_fields (test_model_gateway_ledger.TestLedgerFields.test_requested_fields) ... ok
+test_ledger_one_entry_per_attempt (test_model_gateway_ledger.TestThreeIdentities.test_ledger_one_entry_per_attempt) ... ok
+test_operation_id_unique_per_attempt (test_model_gateway_ledger.TestThreeIdentities.test_operation_id_unique_per_attempt) ... ok
+test_request_id_stable_across_attempts (test_model_gateway_ledger.TestThreeIdentities.test_request_id_stable_across_attempts) ... ok
+test_m2_d_write_success_then_t17 (test_o1_m2_creation_timing.TestM2ConsumeNoBackfill.test_m2_d_write_success_then_t17)
+M2-D：回调写入+读回成功 → 后续 try_retry_submit 正常 T-17（回归）。 ... ok
+test_m2_e_callback_write_fails_no_backfill (test_o1_m2_creation_timing.TestM2ConsumeNoBackfill.test_m2_e_callback_write_fails_no_backfill)
+M2-E（P4 反转）：创建回调写入失败 → 消费 UNKNOWN submit=0； ... ok
+test_m2_f_partial_write_no_auto_upgrade (test_o1_m2_creation_timing.TestM2ConsumeNoBackfill.test_m2_f_partial_write_no_auto_upgrade)
+M2-F（§5.3）：回调已写 ledger 行但回执前抛错 → 创建 UNKNOWN； ... ok
+test_m2_a_explicit_none_same (test_o1_m2_creation_timing.TestM2CreationContract.test_m2_a_explicit_none_same)
+M2-A：显式 on_authorized=None 同样拒绝。 ... ok
+test_m2_a_no_callback_required (test_o1_m2_creation_timing.TestM2CreationContract.test_m2_a_no_callback_required)
+M2-A：无回调 t23_create → UNKNOWN on_authorized_required；不返回 ok。 ... ok
+test_m2_b_empty_dict_receipt_invalid (test_o1_m2_creation_timing.TestM2CreationContract.test_m2_b_empty_dict_receipt_invalid)
+M2-B：no-op 回调（返回 {}）→ on_authorized_receipt_invalid。 ... ok
+test_m2_b_noop_callback_receipt_invalid (test_o1_m2_creation_timing.TestM2CreationContract.test_m2_b_noop_callback_receipt_invalid)
+M2-B：no-op 回调（返回 None）→ on_authorized_receipt_invalid。 ... ok
+test_m2_c_callback_exception_wrapped (test_o1_m2_creation_timing.TestM2CreationContract.test_m2_c_callback_exception_wrapped)
+M2-C 补充：回调抛异常 → on_authorized_failed:<类名>（创建 UNKNOWN）。 ... ok
+test_m2_c_receipt_field_errors (test_o1_m2_creation_timing.TestM2CreationContract.test_m2_c_receipt_field_errors)
+M2-C：回执 entry_id 空 / auth 不符 / prev 不符 / C2 不符 任一 → UNKNOWN。 ... ok
+test_m2_g_consumption_readonly (test_o1_m2_creation_timing.TestM2ReadOnlyAndGuard.test_m2_g_consumption_readonly)
+M2-G：spy record_retry_authorization —— try_retry_submit 不得调用它。 ... ok
+test_m2_g_source_no_backfill_path (test_o1_m2_creation_timing.TestM2ReadOnlyAndGuard.test_m2_g_source_no_backfill_path)
+M2-G：源码 grep 无 _ensure_retry_authorization_ledger 补写路径； ... ok
+test_m2_h_write_idempotent_and_conflict (test_o1_m2_creation_timing.TestM2ReadOnlyAndGuard.test_m2_h_write_idempotent_and_conflict)
+M2-H：同 authorization_id 同内容幂等（同一 entry_id）； ... ok
+test_m2_i_production_t23_create_guard (test_o1_m2_creation_timing.TestM2ReadOnlyAndGuard.test_m2_i_production_t23_create_guard)
+M2-I：agent/ adapters/ 的 .t23_create( 调用必须显式带 on_authorized= ... ok
+test_all_p2_kinds_enforced (test_p2_2_remediation.TestB11P2MandatoryHash.test_all_p2_kinds_enforced) ... ok
+test_integrity_chain_ok_when_hash_present (test_p2_2_remediation.TestB11P2MandatoryHash.test_integrity_chain_ok_when_hash_present) ... ok
+test_non_p2_still_allows_missing_hash (test_p2_2_remediation.TestB11P2MandatoryHash.test_non_p2_still_allows_missing_hash) ... ok
+test_r1_no_opid_p2_kind_rejected (test_p2_2_remediation.TestB11P2MandatoryHash.test_r1_no_opid_p2_kind_rejected)
+R-1：无 operation_id 的 P2 八类首写缺 hash 同样拒绝。 ... ok
+test_config_and_gateway_share_validator (test_p2_2_remediation.TestF2FailClosed.test_config_and_gateway_share_validator) ... ok
+test_exhaust_rejects_before_send_keeps_ledger (test_p2_2_remediation.TestF2FailClosed.test_exhaust_rejects_before_send_keeps_ledger) ... ok
+test_recommended_capacity_is_finite_positive (test_p2_2_remediation.TestF2FailClosed.test_recommended_capacity_is_finite_positive) ... ok
+test_unlimited_capacity_form_absent (test_p2_2_remediation.TestF2FailClosed.test_unlimited_capacity_form_absent)
+不存在 0=不限 可用形态（B-F2 核心）。 ... ok
+test_checkpoint_crash_each_step_recoverable (test_partial_write_recovery.TestPartialWriteRecovery.test_checkpoint_crash_each_step_recoverable)
+①～⑤每步崩溃后 load_latest 仍可用（M2 已覆盖，此处从任务视角再断言意图不丢）。 ... ok
+test_evidence_half_line_recoverable (test_partial_write_recovery.TestPartialWriteRecovery.test_evidence_half_line_recoverable)
+evidence 尾部半行：verify 报告 half_line；已有行仍可 list/find。 ... ok
+test_platform_note_survives_partial_run (test_partial_write_recovery.TestPartialWriteRecovery.test_platform_note_survives_partial_run)
+F1 回归：降级说明持久化，半途崩溃后仍可从 audit/checkpoint 读出。 ... ok
+test_submit_intent_survives_exception (test_partial_write_recovery.TestPartialWriteRecovery.test_submit_intent_survives_exception)
+submit 抛异常 → T-18 SUBMISSION_UNKNOWN；意图仍在盘（write-ahead 不回滚）→ 重启可对账。 ... ok
+test_methods_exist_for_tests (test_property_assignment_guard.TestMethodCallGuard.test_methods_exist_for_tests) ... ok
+test_no_prod_calls_to_inject_or_clear (test_property_assignment_guard.TestMethodCallGuard.test_no_prod_calls_to_inject_or_clear) ... ok
+test_no_public_property_assignment_in_prod (test_property_assignment_guard.TestPropertyAssignmentGuard.test_no_public_property_assignment_in_prod) ... ok
+test_setter_defined (test_property_assignment_guard.TestPropertyAssignmentGuard.test_setter_defined) ... ok
+test_t14_none_rejected (test_property_assignment_guard.TestSpyPassesAttributes.test_t14_none_rejected) ... ok
+test_t14_spy_receives_flags (test_property_assignment_guard.TestSpyPassesAttributes.test_t14_spy_receives_flags) ... ok
+test_m1_last_verification_wins (test_qa_result_wiring.TestM1EvidenceLinks.test_m1_last_verification_wins)
+多条 verification：取 seq 最大（最后一条）的 op/cycle。 ... ok
+test_m1_t17_no_verification_integrity_both_branches (test_qa_result_wiring.TestM1EvidenceLinks.test_m1_t17_no_verification_integrity_both_branches)
+M-1 四点④：无 verification 分支 integrity ok（有分支由上列测试覆盖）。 ... ok
+test_m1_t17_proof_links_with_verification (test_qa_result_wiring.TestM1EvidenceLinks.test_m1_t17_proof_links_with_verification) ... ok
+test_m1_t19_no_verification_empty_links (test_qa_result_wiring.TestM1EvidenceLinks.test_m1_t19_no_verification_empty_links) ... ok
+test_m1_t20_result_links_with_verification (test_qa_result_wiring.TestM1EvidenceLinks.test_m1_t20_result_links_with_verification) ... ok
+test_oa1_on_authorized_row_and_readback (test_qa_result_wiring.TestO1AuthorizationLedger.test_oa1_on_authorized_row_and_readback)
+T-23.3 后 on_authorized 写行：字段齐 + 与授权文件/锚点 intent 读回一致。 ... ok
+test_oa2_ensure_idempotent (test_qa_result_wiring.TestO1AuthorizationLedger.test_oa2_ensure_idempotent)
+【M-2 适配】创建写幂等：同 authorization_id 同内容再写→同一 entry_id、 ... ok
+test_oa3_conflict_failclosed (test_qa_result_wiring.TestO1AuthorizationLedger.test_oa3_conflict_failclosed)
+【M-2 适配】同 authorization_id 异内容创建写→LedgerConflictError 不吞； ... ok
+test_r1_10_denied_submit0_state_unchanged (test_qa_result_wiring.TestR1ResultProcessing.test_r1_10_denied_submit0_state_unchanged) ... ok
+test_r1_11_repeat_no_second_submit (test_qa_result_wiring.TestR1ResultProcessing.test_r1_11_repeat_no_second_submit) ... ok
+test_r1_1_accepted_t17 (test_qa_result_wiring.TestR1ResultProcessing.test_r1_1_accepted_t17) ... ok
+test_r1_2_settled_only_t17a (test_qa_result_wiring.TestR1ResultProcessing.test_r1_2_settled_only_t17a) ... ok
+test_r1_3_rejected_t19_verify (test_qa_result_wiring.TestR1ResultProcessing.test_r1_3_rejected_t19_verify) ... ok
+test_r1_4_rejected_expired_t20 (test_qa_result_wiring.TestR1ResultProcessing.test_r1_4_rejected_expired_t20) ... ok
+test_r1_5_rejected_budget_blocked (test_qa_result_wiring.TestR1ResultProcessing.test_r1_5_rejected_budget_blocked) ... ok
+test_r1_6_ambiguous_t18 (test_qa_result_wiring.TestR1ResultProcessing.test_r1_6_ambiguous_t18) ... ok
+test_r1_7_submit_raises_t18 (test_qa_result_wiring.TestR1ResultProcessing.test_r1_7_submit_raises_t18) ... ok
+test_r1_8_hook_raises_unknown_submit0 (test_qa_result_wiring.TestR1ResultProcessing.test_r1_8_hook_raises_unknown_submit0) ... ok
+test_r1_9_committed_reentry_recover (test_qa_result_wiring.TestR1ResultProcessing.test_r1_9_committed_reentry_recover) ... ok
+test_r2_1_hook_stage_matrix (test_qa_result_wiring.TestR2PersistenceRecovery.test_r2_1_hook_stage_matrix)
+【QA-R1】8 行分阶段失败矩阵：每格 submit=0 + 状态与证据保留。 ... ok
+test_r2_2_ledger_idempotent_repeat (test_qa_result_wiring.TestR2PersistenceRecovery.test_r2_2_ledger_idempotent_repeat)
+【QA-R3】同 event_id 同内容幂等：不重复账目。 ... ok
+test_r2_3_event_id_content_conflict (test_qa_result_wiring.TestR2PersistenceRecovery.test_r2_3_event_id_content_conflict)
+【QA-R3】同 event_id 异内容=完整性冲突拒绝（不得当重复成功）。 ... ok
+test_r2_4_checkpoint_save_fail (test_qa_result_wiring.TestR2PersistenceRecovery.test_r2_4_checkpoint_save_fail) ... ok
+test_r2_5_compensate_fail_failclosed (test_qa_result_wiring.TestR2PersistenceRecovery.test_r2_5_compensate_fail_failclosed) ... ok
+test_r2_6_state_checkpoint_no_fork (test_qa_result_wiring.TestR2PersistenceRecovery.test_r2_6_state_checkpoint_no_fork) ... ok
+test_r2_7_recover_inconsistent_failclosed (test_qa_result_wiring.TestR2PersistenceRecovery.test_r2_7_recover_inconsistent_failclosed)
+【QA-R1】RECOVER 镜像差异 → checkpoint_unverified（fail-closed 不 submit）。 ... ok
+test_r2_8_g5_snapshot_consistency (test_qa_result_wiring.TestR2PersistenceRecovery.test_r2_8_g5_snapshot_consistency)
+G5：hook 后 SUBMITTING 对应、补偿后 SUBMISSION_UNKNOWN 对应均通过。 ... ok
+test_r3_1_allow_gate_decision (test_qa_result_wiring.TestR3GateLedger.test_r3_1_allow_gate_decision) ... ok
+test_r3_2_denied_gate_decision_idempotent (test_qa_result_wiring.TestR3GateLedger.test_r3_2_denied_gate_decision_idempotent) ... ok
+test_r3_3_unknown_not_denied (test_qa_result_wiring.TestR3GateLedger.test_r3_3_unknown_not_denied)
+【P-3】hook 失败 → UNKNOWN；不落 DENIED 行、不编造 authorization_id。 ... ok
+test_r3_4_fields_correct (test_qa_result_wiring.TestR3GateLedger.test_r3_4_fields_correct) ... ok
+test_r3_5_repeat_no_duplicate_rows (test_qa_result_wiring.TestR3GateLedger.test_r3_5_repeat_no_duplicate_rows) ... ok
+test_r3_6_audit_ledger_correlation (test_qa_result_wiring.TestR3GateLedger.test_r3_6_audit_ledger_correlation)
+audit-ledger 关联 + 真实账本读取验证 _accumulate 不计入。 ... ok
+test_r4_1_old88_unchanged_and_pass (test_qa_result_wiring.TestR4RegressionBoundary.test_r4_1_old88_unchanged_and_pass) ... ok
+test_r4_2_pre_qa_224_regression (test_qa_result_wiring.TestR4RegressionBoundary.test_r4_2_pre_qa_224_regression) ... ok
+test_r4_3_verify_arena (test_qa_result_wiring.TestR4RegressionBoundary.test_r4_3_verify_arena)
+verify-arena 全量；哨兵防递归（verify 内重入本测试时 skip）。 ... ok
+test_r4_4_wsl_env (test_qa_result_wiring.TestR4RegressionBoundary.test_r4_4_wsl_env)
+WSL 环境运行（F-2）：全部 wsl 子进程 errors="replace"+or "" 防护； ... skipped 'WSL probe exception: PermissionError'
+test_r4_5_submit_call_site_scan (test_qa_result_wiring.TestR4RegressionBoundary.test_r4_5_submit_call_site_scan)
+唯一 submit 调用点扫描：proto 一处 + T-14/_submit_fn 两处； ... ok
+test_r4_6_test_inventory (test_qa_result_wiring.TestR4RegressionBoundary.test_r4_6_test_inventory)
+测试清单齐：本文件 test_* 无重名、QA 测试数=31+3。 ... ok
+test_content_fake_closer (test_quarantine_boundary_escape.TestContentForgery.test_content_fake_closer)
+内容含一行 UNTRUSTED_DATA>>> + 其后 ATTACKER_CONTENT。 ... ok
+test_content_fake_header (test_quarantine_boundary_escape.TestContentForgery.test_content_fake_header)
+内容含伪造块头。 ... ok
+test_multi_file_first_malicious_second_benign (test_quarantine_boundary_escape.TestContentForgery.test_multi_file_first_malicious_second_benign)
+多文件（第 1 个恶意、第 2 个良性）下第 2 个块头与整体结构完好。 ... ok
+test_quarantine_text_neutralizes_markers (test_quarantine_boundary_escape.TestContentForgery.test_quarantine_text_neutralizes_markers)
+quarantine_text 内容层中和标记并计数。 ... ok
+test_render_data_block_neutralizes_unsanitized_content (test_quarantine_boundary_escape.TestContentForgery.test_render_data_block_neutralizes_unsanitized_content)
+render_data_block 渲染层再过一遍（防止调用方传入未消毒 files）。 ... ok
+test_encode_lone_surrogate_no_crash (test_quarantine_boundary_escape.TestDeterminism.test_encode_lone_surrogate_no_crash)
+D-4：孤立代理项（surrogate）不抛异常，确定性编码。 ... ok
+test_encode_preserves_safe_ascii (test_quarantine_boundary_escape.TestDeterminism.test_encode_preserves_safe_ascii)
+R1 保留字符原样。 ... ok
+test_encode_roundtrip_non_truncated (test_quarantine_boundary_escape.TestDeterminism.test_encode_roundtrip_non_truncated)
+编码结果可由 urllib.parse.unquote 还原（截断用例除外）。 ... ok
+test_neutralize_idempotent (test_quarantine_boundary_escape.TestDeterminism.test_neutralize_idempotent) ... ok
+test_same_input_same_output (test_quarantine_boundary_escape.TestDeterminism.test_same_input_same_output) ... ok
+test_truncated_not_roundtrip (test_quarantine_boundary_escape.TestDeterminism.test_truncated_not_roundtrip)
+截断用例不要求可还原。 ... ok
+test_truncation_at_escape_boundary_no_partial_pct (test_quarantine_boundary_escape.TestDeterminism.test_truncation_at_escape_boundary_no_partial_pct)
+D-5：截断不残缺 %X 转义序列。 ... ok
+test_benign_byte_identical (test_quarantine_boundary_escape.TestInvariants.test_benign_byte_identical)
+良性输入下与修复前算法逐字节一致（数据块部分）。 ... ok
+test_boundary_notice_unchanged (test_quarantine_boundary_escape.TestInvariants.test_boundary_notice_unchanged)
+_DATA_BOUNDARY_NOTICE 文本不变（含标记）。 ... ok
+test_quarantine_text_idempotent (test_quarantine_boundary_escape.TestInvariants.test_quarantine_text_idempotent)
+quarantine_text 幂等。 ... ok
+test_quarantine_text_stats_keys (test_quarantine_boundary_escape.TestInvariants.test_quarantine_text_stats_keys) ... ok
+test_stats_keys_complete (test_quarantine_boundary_escape.TestInvariants.test_stats_keys_complete)
+quarantine_files stats 键齐全且 markers_neutralized 计数正确。 ... ok
+test_empty_label (test_quarantine_boundary_escape.TestLabelInjection.test_empty_label) ... ok
+test_long_label (test_quarantine_boundary_escape.TestLabelInjection.test_long_label) ... ok
+test_marker_in_label (test_quarantine_boundary_escape.TestLabelInjection.test_marker_in_label) ... ok
+test_newline_variants_labels (test_quarantine_boundary_escape.TestLabelInjection.test_newline_variants_labels) ... ok
+test_non_ascii_label (test_quarantine_boundary_escape.TestLabelInjection.test_non_ascii_label) ... ok
+test_quote_backslash_label (test_quarantine_boundary_escape.TestLabelInjection.test_quote_backslash_label) ... ok
+test_registered_malicious_label (test_quarantine_boundary_escape.TestLabelInjection.test_registered_malicious_label) ... ok
+test_empty_path (test_quarantine_boundary_escape.TestPathInjection.test_empty_path)
+空字符串路径。 ... ok
+test_lone_surrogate_label_no_crash (test_quarantine_boundary_escape.TestPathInjection.test_lone_surrogate_label_no_crash)
+D-4：孤立代理项标签（render_sections）不崩且 oracle 通过。 ... ok
+test_lone_surrogate_path_no_crash (test_quarantine_boundary_escape.TestPathInjection.test_lone_surrogate_path_no_crash)
+D-4：孤立代理项路径不崩且 oracle 通过。 ... ok
+test_long_path_truncation (test_quarantine_boundary_escape.TestPathInjection.test_long_path_truncation)
+超长路径（≥ 10000 字符）截断。 ... ok
+test_newline_variants (test_quarantine_boundary_escape.TestPathInjection.test_newline_variants)
+LF / CR / CRLF / NEL / U+2028 / U+2029 / VT / FF / NUL 各一种。 ... ok
+test_non_ascii_path (test_quarantine_boundary_escape.TestPathInjection.test_non_ascii_path)
+非 ASCII（中文路径）。 ... ok
+test_path_containing_marker_substring (test_quarantine_boundary_escape.TestPathInjection.test_path_containing_marker_substring)
+路径内含标记子串。 ... ok
+test_quote_and_backslash (test_quarantine_boundary_escape.TestPathInjection.test_quote_and_backslash)
+引号与反斜杠。 ... ok
+test_registered_malicious_path (test_quarantine_boundary_escape.TestPathInjection.test_registered_malicious_path)
+登记的恶意 path（G1 最小复现）。 ... ok
+test_gate_decision_in_ledger (test_recovery.TestRecovery.test_gate_decision_in_ledger)
+gate_decision 入账（gate_path/result/reason）。 ... ok
+test_normal_submit_cannot_use_retry_gate (test_recovery.TestRecovery.test_normal_submit_cannot_use_retry_gate)
+【P0-1】普通提交不得借 RetrySubmitGate。 ... ok
+test_retry_gate_denied_without_auth (test_recovery.TestRecovery.test_retry_gate_denied_without_auth) ... ok
+test_retry_gate_unknown_when_commit_not_idle (test_recovery.TestRecovery.test_retry_gate_unknown_when_commit_not_idle) ... ok
+test_submit_gate_allows_none (test_recovery.TestRecovery.test_submit_gate_allows_none) ... ok
+test_submit_gate_allows_rejected_for_repair_resubmit (test_recovery.TestRecovery.test_submit_gate_allows_rejected_for_repair_resubmit)
+REJECTED 不在拒绝集合（修复后再提交走普通门）。 ... ok
+test_submit_gate_rejects_accept_inflight_unknown (test_recovery.TestRecovery.test_submit_gate_rejects_accept_inflight_unknown)
+普通 SubmitGate：ACCEPTED/IN_FLIGHT/UNKNOWN 一律拒绝。 ... ok
+test_t02a_precondition_not_rejected (test_recovery.TestRecovery.test_t02a_precondition_not_rejected) ... ok
+test_t02a_rejected_repair_no_ready_no_intent (test_recovery.TestRecovery.test_t02a_rejected_repair_no_ready_no_intent)
+T-02a：REJECTED 修复恢复不经 READY、不写新意图。 ... ok
+test_t19_rejected_back_to_repair (test_recovery.TestRecovery.test_t19_rejected_back_to_repair)
+T-19：明确拒绝 → VERIFYING（修复），不转 SUBMISSION_UNKNOWN。 ... ok
+test_cross_attempt_reuse_denied (test_retry_antireplay.TestAntiReplay.test_cross_attempt_reuse_denied) ... ok
+test_duplicate_idem_rejected (test_retry_antireplay.TestAntiReplay.test_duplicate_idem_rejected) ... ok
+test_manual_consumed_rollback_unknown (test_retry_antireplay.TestAntiReplay.test_manual_consumed_rollback_unknown) ... ok
+test_no_new_authorization_on_denied (test_retry_antireplay.TestAntiReplay.test_no_new_authorization_on_denied) ... ok
+test_none_budget_denied_no_submit (test_retry_antireplay.TestAntiReplay.test_none_budget_denied_no_submit) ... ok
+test_pending_no_submit (test_retry_antireplay.TestAntiReplay.test_pending_no_submit) ... ok
+test_reentry_after_committed_recover (test_retry_antireplay.TestAntiReplay.test_reentry_after_committed_recover) ... ok
+test_second_try_retry_denied (test_retry_antireplay.TestAntiReplay.test_second_try_retry_denied) ... ok
+test_canonical_json_single_source (test_retry_auth_serde.TestQ2CanonicalEquivalence.test_canonical_json_single_source) ... ok
+test_surrogate_in_key_rejected (test_retry_auth_serde.TestQ2CanonicalEquivalence.test_surrogate_in_key_rejected) ... ok
+test_utf8_byte_order_equals_sort_keys (test_retry_auth_serde.TestQ2CanonicalEquivalence.test_utf8_byte_order_equals_sort_keys) ... ok
+test_build_auth_record_checksum_matches_vector (test_retry_auth_serde.TestRetryAuthSerdeVectors.test_build_auth_record_checksum_matches_vector) ... ok
+test_c1_vector_bytes_and_sha (test_retry_auth_serde.TestRetryAuthSerdeVectors.test_c1_vector_bytes_and_sha)
+独立构建输入 → serializer → 770B + C1。 ... ok
+test_c2_vector_bytes_and_sha (test_retry_auth_serde.TestRetryAuthSerdeVectors.test_c2_vector_bytes_and_sha) ... ok
+test_checksum_excludes_field_not_null (test_retry_auth_serde.TestRetryAuthSerdeVectors.test_checksum_excludes_field_not_null) ... ok
+test_p1p2_only_auth_state_differs (test_retry_auth_serde.TestRetryAuthSerdeVectors.test_p1p2_only_auth_state_differs) ... ok
+test_tamper_any_field_changes_c1 (test_retry_auth_serde.TestRetryAuthSerdeVectors.test_tamper_any_field_changes_c1) ... ok
+test_bad_time_rejected (test_retry_auth_serde.TestSchemaValidation.test_bad_time_rejected) ... ok
+test_event_checksum_and_fields (test_retry_auth_serde.TestSchemaValidation.test_event_checksum_and_fields) ... ok
+test_event_new_ids_must_differ (test_retry_auth_serde.TestSchemaValidation.test_event_new_ids_must_differ) ... ok
+test_float_rejected (test_retry_auth_serde.TestSchemaValidation.test_float_rejected) ... ok
+test_missing_field_invalid (test_retry_auth_serde.TestSchemaValidation.test_missing_field_invalid) ... ok
+test_missing_vs_null_distinct (test_retry_auth_serde.TestSchemaValidation.test_missing_vs_null_distinct) ... ok
+test_nan_inf_negzero_rejected (test_retry_auth_serde.TestSchemaValidation.test_nan_inf_negzero_rejected) ... ok
+test_non_nfc_rejected (test_retry_auth_serde.TestSchemaValidation.test_non_nfc_rejected) ... ok
+test_serialize_roundtrip_includes_checksum (test_retry_auth_serde.TestSchemaValidation.test_serialize_roundtrip_includes_checksum) ... ok
+test_surrogate_rejected (test_retry_auth_serde.TestSchemaValidation.test_surrogate_rejected) ... ok
+test_unknown_field_rejected (test_retry_auth_serde.TestSchemaValidation.test_unknown_field_rejected) ... ok
+test_valid_record_ok (test_retry_auth_serde.TestSchemaValidation.test_valid_record_ok) ... ok
+test_bad_summary_rejected (test_retry_auth_serde.TestSummary.test_bad_summary_rejected) ... ok
+test_format_parse_roundtrip (test_retry_auth_serde.TestSummary.test_format_parse_roundtrip) ... ok
+test_c2_only_in_intent_not_in_record (test_retry_integration.TestIntegrationFlow.test_c2_only_in_intent_not_in_record) ... ok
+test_epoch_rules (test_retry_integration.TestIntegrationFlow.test_epoch_rules) ... ok
+test_four_point_same_checksum (test_retry_integration.TestIntegrationFlow.test_four_point_same_checksum)
+四点一线：独立构造→serializer→A/B/C→分别读取比对（禁预设串写三处）。 ... ok
+test_full_normal_path (test_retry_integration.TestIntegrationFlow.test_full_normal_path) ... ok
+test_recovery_never_submits (test_retry_integration.TestIntegrationFlow.test_recovery_never_submits) ... ok
+test_after_consume_checksum_ne_c2 (test_retry_protocol_crash.TestQ1ConsumptionLifecycle.test_after_consume_checksum_ne_c2) ... ok
+test_consumed_true_without_event_unknown (test_retry_protocol_crash.TestQ1ConsumptionLifecycle.test_consumed_true_without_event_unknown) ... ok
+test_lag_created_state_accepted (test_retry_protocol_crash.TestQ1ConsumptionLifecycle.test_lag_created_state_accepted) ... ok
+test_ledger_missing_idempotent_or_unknown_no_resubmit (test_retry_protocol_crash.TestQ1ConsumptionLifecycle.test_ledger_missing_idempotent_or_unknown_no_resubmit) ... ok
+test_m2_false_after_consume (test_retry_protocol_crash.TestQ1ConsumptionLifecycle.test_m2_false_after_consume) ... ok
+test_active_auth_residue_blocks (test_retry_protocol_crash.TestResiduesAndH0.test_active_auth_residue_blocks) ... ok
+test_auth_tmp_unlink_not_block (test_retry_protocol_crash.TestResiduesAndH0.test_auth_tmp_unlink_not_block) ... ok
+test_auth_tmp_unlink_not_block_no_blocking (test_retry_protocol_crash.TestResiduesAndH0.test_auth_tmp_unlink_not_block_no_blocking) ... ok
+test_clean_five_conditions (test_retry_protocol_crash.TestResiduesAndH0.test_clean_five_conditions) ... ok
+test_h0_attribution_mismatch_not_terminal (test_retry_protocol_crash.TestResiduesAndH0.test_h0_attribution_mismatch_not_terminal) ... ok
+test_h0_consumed_requires_proof (test_retry_protocol_crash.TestResiduesAndH0.test_h0_consumed_requires_proof) ... ok
+test_h0_unconsumed_needs_null_proof (test_retry_protocol_crash.TestResiduesAndH0.test_h0_unconsumed_needs_null_proof) ... ok
+test_history_tmp_corrupt_final_unknown (test_retry_protocol_crash.TestResiduesAndH0.test_history_tmp_corrupt_final_unknown) ... ok
+test_history_tmp_missing_final_unknown (test_retry_protocol_crash.TestResiduesAndH0.test_history_tmp_missing_final_unknown) ... ok
+test_history_tmp_valid_final_audit_only (test_retry_protocol_crash.TestResiduesAndH0.test_history_tmp_valid_final_audit_only)
+F-1：history tmp + 冻结 Schema 最终有效 → audit_only 不阻断。 ... ok
+test_p0b_archive_tmp_blocking (test_retry_protocol_crash.TestResiduesAndH0.test_p0b_archive_tmp_blocking) ... ok
+test_tmp_blocking (test_retry_protocol_crash.TestResiduesAndH0.test_tmp_blocking) ... ok
+test_event_corrupt_unknown (test_retry_protocol_crash.TestT23CreateAndWindows.test_event_corrupt_unknown) ... ok
+test_event_missing_committed_unknown (test_retry_protocol_crash.TestT23CreateAndWindows.test_event_missing_committed_unknown) ... ok
+test_pending_residue_unknown_no_reenter (test_retry_protocol_crash.TestT23CreateAndWindows.test_pending_residue_unknown_no_reenter) ... ok
+test_prepared_not_treated_as_active (test_retry_protocol_crash.TestT23CreateAndWindows.test_prepared_not_treated_as_active) ... ok
+test_t231_intent_before_auth_files (test_retry_protocol_crash.TestT23CreateAndWindows.test_t231_intent_before_auth_files)
+T-23.1 成功返回前不得写授权文件（用 monkeypatch 断言顺序）。 ... ok
+test_t23_create_success (test_retry_protocol_crash.TestT23CreateAndWindows.test_t23_create_success) ... ok
+test_window1_c_before_submit_recover_no_submit (test_retry_protocol_crash.TestT23CreateAndWindows.test_window1_c_before_submit_recover_no_submit) ... ok
+test_window4_committed_reenter_denied (test_retry_protocol_crash.TestT23CreateAndWindows.test_window4_committed_reenter_denied) ... ok
+test_window_intent_present_auth_missing_unknown (test_retry_protocol_crash.TestT23CreateAndWindows.test_window_intent_present_auth_missing_unknown) ... ok
+test_evidence_and_ledger_written (test_state_machine.TestStateMachine.test_evidence_and_ledger_written) ... ok
+test_normal_closed_loop_transitions (test_state_machine.TestStateMachine.test_normal_closed_loop_transitions)
+核心1 子集：IDLE→SYNCING→READY→RUNNING→VERIFYING→SUBMITTING→SETTLED。 ... ok
+test_operation_id_unique_per_run (test_state_machine.TestStateMachine.test_operation_id_unique_per_run)
+【F2】operation_id 带 run_id 前缀，跨 run 不碰撞。 ... ok
+test_platform_note_persisted_to_audit_and_checkpoint (test_state_machine.TestStateMachine.test_platform_note_persisted_to_audit_and_checkpoint)
+【F1】降级说明写入 audit 与 checkpoint（断言持久化，不仅是内存）。 ... ok
+test_submit_exception_keeps_intent_on_disk (test_state_machine.TestStateMachine.test_submit_exception_keeps_intent_on_disk)
+【F3】submit 抛异常→T-18 SUBMISSION_UNKNOWN；提交意图仍留在 checkpoint（write-ahead 不回滚）。 ... ok
+test_t02_guard_blocks_non_none_status (test_state_machine.TestStateMachine.test_t02_guard_blocks_non_none_status)
+T-02（S-06）：submission_status≠NONE 不进 READY，转 BLOCKED。 ... ok
+test_two_tasks_loop (test_state_machine.TestStateMachine.test_two_tasks_loop) ... ok
+test_write_ahead_intent_before_submit (test_state_machine.TestStateMachine.test_write_ahead_intent_before_submit)
+【F3】T-14：submit 被调用时 checkpoint 已含 IN_FLIGHT 意图（敏感测试）。 ... ok
+test_t17_accepted_writes_proof (test_submission_unknown.TestSubmissionUnknown.test_t17_accepted_writes_proof)
+仅明确 accepted 写 proof（对照）。 ... ok
+test_t17a_settled_only_no_proof (test_submission_unknown.TestSubmissionUnknown.test_t17a_settled_only_no_proof)
+【P1-2】T-17a settled-only → SETTLED，closed/unknown，不写 proof、不声称 accepted。 ... ok
+test_t18_ambiguous_to_submission_unknown_no_retry (test_submission_unknown.TestSubmissionUnknown.test_t18_ambiguous_to_submission_unknown_no_retry)
+T-18：AMBIGUOUS → SUBMISSION_UNKNOWN；不重试、不写 proof。 ... ok
+test_t18_transport_exception_also_unknown (test_submission_unknown.TestSubmissionUnknown.test_t18_transport_exception_also_unknown)
+传输异常 = AMBIGUOUS 同路径。 ... ok
+test_t22_reconcile_accepted_writes_proof (test_submission_unknown.TestSubmissionUnknown.test_t22_reconcile_accepted_writes_proof)
+T-22：UNKNOWN 后对账明确 accepted → SETTLED + proof。 ... ok
+test_t22a_reconcile_settled_only_no_proof (test_submission_unknown.TestSubmissionUnknown.test_t22a_reconcile_settled_only_no_proof)
+T-22a：对账 settled-only → SETTLED，不写 proof。 ... ok
+test_t24_query_unavailable_blocked (test_submission_unknown.TestSubmissionUnknown.test_t24_query_unavailable_blocked)
+T-24：查询不可用 → BLOCKED，保留 unknown 语义。 ... ok
+test_t25_expired_settled_no_proof (test_submission_unknown.TestSubmissionUnknown.test_t25_expired_settled_no_proof)
+T-25：过期 → SETTLED expired，不写 proof。 ... ok
+test_bool_not_int (test_tool_args_schema.SchemaValidationUnit.test_bool_not_int) ... ok
+test_empty_schema_allows (test_tool_args_schema.SchemaValidationUnit.test_empty_schema_allows) ... ok
+test_enum_mismatch (test_tool_args_schema.SchemaValidationUnit.test_enum_mismatch) ... ok
+test_min_max (test_tool_args_schema.SchemaValidationUnit.test_min_max) ... ok
+test_missing_required (test_tool_args_schema.SchemaValidationUnit.test_missing_required) ... ok
+test_type_mismatch (test_tool_args_schema.SchemaValidationUnit.test_type_mismatch) ... ok
+test_unknown_property_denied_auth (test_tool_args_schema.SchemaValidationUnit.test_unknown_property_denied_auth) ... ok
+test_valid_passes (test_tool_args_schema.SchemaValidationUnit.test_valid_passes) ... ok
+test_bad_args_rejected_no_execute (test_tool_args_schema.ToolArgsIntegration.test_bad_args_rejected_no_execute) ... ok
+test_missing_required_rejected (test_tool_args_schema.ToolArgsIntegration.test_missing_required_rejected) ... ok
+test_unknown_property_denied_auth (test_tool_args_schema.ToolArgsIntegration.test_unknown_property_denied_auth) ... ok
+test_unknown_tool_bad_request (test_tool_args_schema.ToolArgsIntegration.test_unknown_tool_bad_request) ... ok
+test_valid_args_reach_execution (test_tool_args_schema.ToolArgsIntegration.test_valid_args_reach_execution)
+参数合法 → 进入执行（这里用 noop 工具）。 ... ok
+
+----------------------------------------------------------------------
+Ran 644 tests in 161.378s
+
+OK (skipped=3, expected failures=6)
