@@ -1,0 +1,70 @@
+{
+  "doc": "A5 · UNKNOWN 状态触发条件 / 账本 / 禁自动重发证据 / 对应测试名",
+  "generated_from": "tests/test_model_gateway_ledger.py + adapters/model_gateway.py",
+  "full_f3_mapping_status": "NOT TESTED / DEFERRED P2-3",
+  "full_f3_mapping_note": "本文件只覆盖 Mock 网关层 UNKNOWN 账本行为。三情形到 degraded_reason=model_call_unknown 的完整映射（含 Journal 与最终报告原因标识一致性）未实现，是 P2-3 验收前置条件。",
+  "triggers": [
+    {
+      "fault_type": "timeout",
+      "condition": "inject_fault(key, FaultType.TIMEOUT) 后 complete()",
+      "ledger_status": "UNKNOWN",
+      "billing_state": "possibly_billed",
+      "cost": 0.0,
+      "exception": "ModelCallUnknownError",
+      "auto_retry": false,
+      "evidence": "ledger 行保留且 status=UNKNOWN；billing_state=possibly_billed 非空",
+      "tests": [
+        "TestFaultInjection.test_timeout_is_unknown"
+      ]
+    },
+    {
+      "fault_type": "response_lost",
+      "condition": "inject_fault(key, FaultType.RESPONSE_LOST) 后 complete()",
+      "ledger_status": "UNKNOWN",
+      "billing_state": "possibly_billed",
+      "cost": 0.0,
+      "exception": "ModelCallUnknownError",
+      "auto_retry": false,
+      "evidence": "同 timeout；且 UNKNOWN 后同 request_id 新 attempt 计为新账目、不覆盖旧账",
+      "tests": [
+        "TestFaultInjection.test_response_lost_is_unknown",
+        "TestFaultInjection.test_unknown_not_retried_automatically"
+      ]
+    }
+  ],
+  "no_auto_retry_evidence": {
+    "rule": "UNKNOWN 后再调（同 request_id）是新 attempt，不是自动重发",
+    "observable": "ledger 长度 +1；旧 UNKNOWN 行仍在；新行 attempt 递增",
+    "tests": [
+      "TestFaultInjection.test_unknown_not_retried_automatically"
+    ]
+  },
+  "preserve_on_quota_exhaust": {
+    "rule": "满额拒绝不覆盖/不删除旧账目，UNKNOWN 账目保留",
+    "tests": [
+      "TestF2Capacity.test_unknown_records_preserved",
+      "TestF2Capacity.test_old_records_preserved_on_reject"
+    ]
+  },
+  "billing_policy": {
+    "q_d": "billing_state=possibly_billed 保留；费用汇总把 UNKNOWN 视作未知；不得用 cost=0.0 证明无费用",
+    "tests": [
+      "TestFaultInjection.test_response_lost_is_unknown"
+    ]
+  },
+  "degraded_reason_constant_only": {
+    "constant": "model_call_unknown",
+    "implemented": ["constant definition", "constant-level assertions"],
+    "not_implemented": [
+      "发送后超时 → model_call_unknown 映射（引擎/报告层）",
+      "响应丢失 → model_call_unknown 映射（引擎/报告层）",
+      "无法确认执行状态 → model_call_unknown 映射（引擎/报告层）",
+      "账本 / Journal / 最终报告原因标识一致性检查"
+    ],
+    "tests": [
+      "TestF3DegradedReason.test_model_call_unknown_constant",
+      "TestF3DegradedReason.test_unknown_maps_to_model_call_unknown"
+    ],
+    "warning": "常量测试 ≠ 映射测试。不得把常量测试描述为完整映射测试。"
+  }
+}
