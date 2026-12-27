@@ -1,0 +1,82 @@
+[
+  {
+    "tag": "NC_F2_constructor_failclosed_removed",
+    "modules": [
+      "tests.test_model_gateway_ledger",
+      "tests.test_p2_2_remediation"
+    ],
+    "rc": 1,
+    "tail": [
+      "Ran 32 tests in 0.017s",
+      "FAILED (failures=6)"
+    ]
+  },
+  {
+    "tag": "NC2_F2_cap_removed",
+    "modules": [
+      "tests.test_model_gateway_ledger",
+      "tests.test_p2_2_remediation"
+    ],
+    "rc": 1,
+    "tail": [
+      "Ran 32 tests in 0.013s",
+      "FAILED (failures=5)"
+    ]
+  },
+  {
+    "tag": "NC_M11_first_write_hash_removed",
+    "modules": [
+      "tests.test_evidence_store_conflict",
+      "tests.test_p2_2_remediation"
+    ],
+    "rc": 1,
+    "tail": [
+      "Ran 27 tests in 0.069s",
+      "FAILED (failures=6)"
+    ]
+  },
+  {
+    "tag": "NC1_M11_conflict_removed",
+    "modules": [
+      "tests.test_evidence_store_conflict"
+    ],
+    "rc": 1,
+    "tail": [
+      "Ran 19 tests in 0.055s",
+      "FAILED (failures=2)"
+    ]
+  },
+  {
+    "tag": "NC3_UNKNOWN_billing_removed",
+    "modules": [
+      "tests.test_model_gateway_ledger"
+    ],
+    "rc": 1,
+    "tail": [
+      "Ran 24 tests in 0.002s",
+      "FAILED (failures=2)"
+    ]
+  },
+  {
+    "tag": "NC4_fsync_removed",
+    "modules": [
+      "tests.test_journal_resume"
+    ],
+    "rc": 1,
+    "tail": [
+      "Ran 19 tests in 0.152s",
+      "FAILED (errors=2)"
+    ]
+  },
+  {
+    "tag": "NC5_writeahead_broken",
+    "modules": [
+      "tests.test_journal_resume"
+    ],
+    "rc": 1,
+    "tail": [
+      "Ran 19 tests in 0.119s",
+      "FAILED (errors=2)"
+    ]
+  }
+]
