@@ -1,0 +1,48 @@
+PASS BF2.sentinel_zero
+PASS BF2.recommended_positive_int | 512
+PASS BF2.helper_reject_zero
+PASS BF2.helper_reject_neg
+PASS BF2.helper_reject_none
+PASS BF2.helper_reject_true
+PASS BF2.helper_reject_false
+PASS BF2.helper_reject_float
+PASS BF2.helper_reject_str
+PASS BF2.helper_reject_list
+PASS BF2.helper_accept_positive
+PASS BF2.config_default_is_sentinel
+PASS BF2.config_default_capacity_rejected
+PASS BF2.config_positive_capacity_ok
+PASS BF2.config_capacity_reject_zero
+PASS BF2.config_capacity_reject_neg
+PASS BF2.config_capacity_reject_none
+PASS BF2.config_capacity_reject_bool
+PASS BF2.config_capacity_reject_float
+PASS BF2.config_capacity_reject_str
+PASS BF2.gateway_reject_no_arg
+PASS BF2.gateway_reject_none
+PASS BF2.gateway_reject_zero
+PASS BF2.gateway_reject_neg
+PASS BF2.gateway_reject_bool
+PASS BF2.gateway_reject_float
+PASS BF2.gateway_reject_str
+PASS BF2.cap_rejects_before_send
+PASS BF2.old_records_preserved
+PASS BF2.unknown_preserved_and_cap
+PASS BF2.no_zero_unlimited_branch
+PASS BF2.ledger_serializable | canonical bytes=218
+PASS BM11.kinds_exact_8
+PASS BM11.p2_kinds_missing_hash_rejected
+PASS BM11.empty_none_nonstr_rejected
+PASS BM11.hash_present_ok_and_chain
+PASS BM11.non_p2_no_hash_allowed
+PASS BM11.legacy_seeded_compatible
+PASS BM11.same_hash_idempotent
+PASS BM11.diff_hash_conflict_fields
+PASS BM11.no_opid_non_p2_allowed
+PASS BM11.p2_kind_no_opid_missing_hash_rejected | rejected
+PASS BRIDGE.all_8_kinds_through_store | count=8 kinds=8
+PASS BRIDGE.replay_idempotent
+PASS M1.ResumeState_shape | ['run_id', 'journal_ref', 'completed_stages', 'model_calls', 'tool_calls']
+PASS M2.seq_continues_after_reopen | [1, 2, 3]
+
+PROBE TOTAL 46 PASS 46 FAIL 0
