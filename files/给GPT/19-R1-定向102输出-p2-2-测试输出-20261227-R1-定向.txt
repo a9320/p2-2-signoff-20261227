@@ -1,0 +1,123 @@
+test_legacy_seeded_row_still_compatible (tests.test_evidence_store_conflict.TestB11FirstWriteMandatoryHash.test_legacy_seeded_row_still_compatible)
+历史行缺 hash 经种子后：幂等返回 + audit，不改写、不拒绝。 ... ok
+test_non_p2_kind_first_write_without_hash_allowed (tests.test_evidence_store_conflict.TestB11FirstWriteMandatoryHash.test_non_p2_kind_first_write_without_hash_allowed) ... ok
+test_p2_kind_first_write_empty_or_none_hash_rejected (tests.test_evidence_store_conflict.TestB11FirstWriteMandatoryHash.test_p2_kind_first_write_empty_or_none_hash_rejected) ... ok
+test_p2_kind_first_write_with_hash_ok (tests.test_evidence_store_conflict.TestB11FirstWriteMandatoryHash.test_p2_kind_first_write_with_hash_ok) ... ok
+test_p2_kind_first_write_without_hash_rejected (tests.test_evidence_store_conflict.TestB11FirstWriteMandatoryHash.test_p2_kind_first_write_without_hash_rejected) ... ok
+test_non_p2_no_opid_missing_hash_allowed (tests.test_evidence_store_conflict.TestB11NoOperationId.test_non_p2_no_opid_missing_hash_allowed) ... ok
+test_p2_no_opid_empty_or_non_str_hash_rejected (tests.test_evidence_store_conflict.TestB11NoOperationId.test_p2_no_opid_empty_or_non_str_hash_rejected) ... ok
+test_p2_no_opid_missing_hash_rejected (tests.test_evidence_store_conflict.TestB11NoOperationId.test_p2_no_opid_missing_hash_rejected) ... ok
+test_p2_no_opid_with_hash_ok (tests.test_evidence_store_conflict.TestB11NoOperationId.test_p2_no_opid_with_hash_ok) ... ok
+test_conflict_error_fields (tests.test_evidence_store_conflict.TestConflictDetection.test_conflict_error_fields) ... ok
+test_different_content_raises_conflict (tests.test_evidence_store_conflict.TestConflictDetection.test_different_content_raises_conflict) ... ok
+test_legacy_audit_includes_op_id_and_kind (tests.test_evidence_store_conflict.TestConflictDetection.test_legacy_audit_includes_op_id_and_kind)
+【B-M11 改写】历史行改为直接 JSONL 种子。 ... ok
+test_legacy_row_no_hash_returns_existing (tests.test_evidence_store_conflict.TestConflictDetection.test_legacy_row_no_hash_returns_existing)
+历史行缺 content_sha256 → 保持现状返回既有行 + audit。 ... ok
+test_new_item_missing_content_sha256_rejected (tests.test_evidence_store_conflict.TestConflictDetection.test_new_item_missing_content_sha256_rejected) ... ok
+test_same_content_idempotent (tests.test_evidence_store_conflict.TestConflictDetection.test_same_content_idempotent) ... ok
+test_different_kinds_not_conflict (tests.test_evidence_store_conflict.TestExistingBehaviorUnchanged.test_different_kinds_not_conflict) ... ok
+test_first_append_no_op_id (tests.test_evidence_store_conflict.TestExistingBehaviorUnchanged.test_first_append_no_op_id) ... ok
+test_parent_ids_change_no_conflict (tests.test_evidence_store_conflict.TestSummaryNotInHash.test_parent_ids_change_no_conflict) ... ok
+test_summary_change_no_conflict (tests.test_evidence_store_conflict.TestSummaryNotInHash.test_summary_change_no_conflict)
+summary 变化不触发冲突（不参与内容哈希）。 ... ok
+test_all_p2_kinds_enforced (tests.test_p2_2_remediation.TestB11P2MandatoryHash.test_all_p2_kinds_enforced) ... ok
+test_integrity_chain_ok_when_hash_present (tests.test_p2_2_remediation.TestB11P2MandatoryHash.test_integrity_chain_ok_when_hash_present) ... ok
+test_non_p2_still_allows_missing_hash (tests.test_p2_2_remediation.TestB11P2MandatoryHash.test_non_p2_still_allows_missing_hash) ... ok
+test_r1_no_opid_p2_kind_rejected (tests.test_p2_2_remediation.TestB11P2MandatoryHash.test_r1_no_opid_p2_kind_rejected)
+R-1：无 operation_id 的 P2 八类首写缺 hash 同样拒绝。 ... ok
+test_config_and_gateway_share_validator (tests.test_p2_2_remediation.TestF2FailClosed.test_config_and_gateway_share_validator) ... ok
+test_exhaust_rejects_before_send_keeps_ledger (tests.test_p2_2_remediation.TestF2FailClosed.test_exhaust_rejects_before_send_keeps_ledger) ... ok
+test_recommended_capacity_is_finite_positive (tests.test_p2_2_remediation.TestF2FailClosed.test_recommended_capacity_is_finite_positive) ... ok
+test_unlimited_capacity_form_absent (tests.test_p2_2_remediation.TestF2FailClosed.test_unlimited_capacity_form_absent)
+不存在 0=不限 可用形态（B-F2 核心）。 ... ok
+test_zero_budget_rejects (tests.test_model_gateway_ledger.TestBudgetCheck.test_zero_budget_rejects) ... ok
+test_default_unconfigured_rejected (tests.test_model_gateway_ledger.TestF2Capacity.test_default_unconfigured_rejected)
+未配置/默认 → 拒绝（不再存在 0=不限）。 ... ok
+test_explicit_positive_int_works (tests.test_model_gateway_ledger.TestF2Capacity.test_explicit_positive_int_works) ... ok
+test_negative_capacity_rejected (tests.test_model_gateway_ledger.TestF2Capacity.test_negative_capacity_rejected) ... ok
+test_non_int_capacity_rejected (tests.test_model_gateway_ledger.TestF2Capacity.test_non_int_capacity_rejected) ... ok
+test_old_records_preserved_on_reject (tests.test_model_gateway_ledger.TestF2Capacity.test_old_records_preserved_on_reject) ... ok
+test_quota_exhausted_rejects (tests.test_model_gateway_ledger.TestF2Capacity.test_quota_exhausted_rejects) ... ok
+test_require_finite_helper (tests.test_model_gateway_ledger.TestF2Capacity.test_require_finite_helper) ... ok
+test_unknown_records_preserved (tests.test_model_gateway_ledger.TestF2Capacity.test_unknown_records_preserved) ... ok
+test_zero_capacity_rejected (tests.test_model_gateway_ledger.TestF2Capacity.test_zero_capacity_rejected) ... ok
+test_model_call_unknown_constant (tests.test_model_gateway_ledger.TestF3DegradedReason.test_model_call_unknown_constant) ... ok
+test_unknown_maps_to_model_call_unknown (tests.test_model_gateway_ledger.TestF3DegradedReason.test_unknown_maps_to_model_call_unknown)
+三情形统一映射到 MODEL_CALL_UNKNOWN（经 journal 报告层验证）。 ... ok
+test_port_unavailable (tests.test_model_gateway_ledger.TestFaultInjection.test_port_unavailable) ... ok
+test_quota_exceeded (tests.test_model_gateway_ledger.TestFaultInjection.test_quota_exceeded) ... ok
+test_rate_limited (tests.test_model_gateway_ledger.TestFaultInjection.test_rate_limited) ... ok
+test_response_lost_is_unknown (tests.test_model_gateway_ledger.TestFaultInjection.test_response_lost_is_unknown) ... ok
+test_structured_output_invalid (tests.test_model_gateway_ledger.TestFaultInjection.test_structured_output_invalid) ... ok
+test_timeout_is_unknown (tests.test_model_gateway_ledger.TestFaultInjection.test_timeout_is_unknown) ... ok
+test_unknown_not_retried_automatically (tests.test_model_gateway_ledger.TestFaultInjection.test_unknown_not_retried_automatically)
+UNKNOWN 后再调（同 request_id）是新 attempt，不是自动重发。 ... ok
+test_deterministic_response (tests.test_model_gateway_ledger.TestLedgerFields.test_deterministic_response) ... ok
+test_requested_fields (tests.test_model_gateway_ledger.TestLedgerFields.test_requested_fields) ... ok
+test_ledger_one_entry_per_attempt (tests.test_model_gateway_ledger.TestThreeIdentities.test_ledger_one_entry_per_attempt) ... ok
+test_operation_id_unique_per_attempt (tests.test_model_gateway_ledger.TestThreeIdentities.test_operation_id_unique_per_attempt) ... ok
+test_request_id_stable_across_attempts (tests.test_model_gateway_ledger.TestThreeIdentities.test_request_id_stable_across_attempts) ... ok
+test_config_hash_deterministic (tests.test_analysis_contracts.TestConfigSnapshot.test_config_hash_deterministic) ... ok
+test_default_capacity_is_unconfigured_sentinel (tests.test_analysis_contracts.TestConfigSnapshot.test_default_capacity_is_unconfigured_sentinel) ... ok
+test_has_max_rendered_prompt_bytes (tests.test_analysis_contracts.TestConfigSnapshot.test_has_max_rendered_prompt_bytes) ... ok
+test_model_call_capacity_accepts_positive_int (tests.test_analysis_contracts.TestConfigSnapshot.test_model_call_capacity_accepts_positive_int) ... ok
+test_model_call_capacity_rejects_non_int (tests.test_analysis_contracts.TestConfigSnapshot.test_model_call_capacity_rejects_non_int) ... ok
+test_model_call_capacity_rejects_unconfigured (tests.test_analysis_contracts.TestConfigSnapshot.test_model_call_capacity_rejects_unconfigured) ... ok
+test_model_call_capacity_rejects_zero_negative (tests.test_analysis_contracts.TestConfigSnapshot.test_model_call_capacity_rejects_zero_negative) ... ok
+test_analysis_result_has_stop_reason_field (tests.test_analysis_contracts.TestFieldOwnership.test_analysis_result_has_stop_reason_field)
+AnalysisResult 有 stop_reason / stop_detail 字段且在 to_dict 中。 ... ok
+test_analysis_result_stop_detail_only_cancelled (tests.test_analysis_contracts.TestFieldOwnership.test_analysis_result_stop_detail_only_cancelled)
+stop_detail 仅 cancelled 时合法；其他情况 INV-8 报。 ... ok
+test_analysis_result_stop_reason_enum_via_validator (tests.test_analysis_contracts.TestFieldOwnership.test_analysis_result_stop_reason_enum_via_validator)
+AnalysisResult.stop_reason 合法值 = {deadline, budget_hard, cancelled, null}。 ... ok
+test_platform_expired_normalization_not_tested (tests.test_analysis_contracts.TestFieldOwnership.test_platform_expired_normalization_not_tested)
+NOT TESTED：platform_expired 归一化（task=platform_settled / ledger=expired）待 TaskRunner 集成阶段。 ... skipped 'platform_expired 归一化待 TaskRunner 集成阶段（P2-4）'
+test_task_stop_reason_cross_layer_mapping_not_tested (tests.test_analysis_contracts.TestFieldOwnership.test_task_stop_reason_cross_layer_mapping_not_tested)
+NOT TESTED：task.stop_reason 跨层映射（R3.1 B 表 10 场景）待 TaskRunner 集成阶段验证。 ... skipped 'task.stop_reason 跨层映射待 TaskRunner 集成阶段（P2-4）'
+test_negative_complete_with_stop_reason (tests.test_analysis_contracts.TestINV1.test_negative_complete_with_stop_reason) ... ok
+test_negative_ok_with_skipped (tests.test_analysis_contracts.TestINV1.test_negative_ok_with_skipped) ... ok
+test_positive_all_ok (tests.test_analysis_contracts.TestINV1.test_positive_all_ok) ... ok
+test_negative_degraded_with_skipped (tests.test_analysis_contracts.TestINV2.test_negative_degraded_with_skipped) ... ok
+test_negative_degraded_with_stop_reason (tests.test_analysis_contracts.TestINV2.test_negative_degraded_with_stop_reason) ... ok
+test_positive_one_degraded (tests.test_analysis_contracts.TestINV2.test_positive_one_degraded) ... ok
+test_negative_stopped_without_skipped (tests.test_analysis_contracts.TestINV3.test_negative_stopped_without_skipped) ... ok
+test_negative_stopped_without_stop_reason (tests.test_analysis_contracts.TestINV3.test_negative_stopped_without_stop_reason) ... ok
+test_positive_stopped (tests.test_analysis_contracts.TestINV3.test_positive_stopped) ... ok
+test_negative_complete_rewritten (tests.test_analysis_contracts.TestINV4.test_negative_complete_rewritten) ... ok
+test_positive_complete_untouched (tests.test_analysis_contracts.TestINV4.test_positive_complete_untouched) ... ok
+test_negative_degraded_without_reason (tests.test_analysis_contracts.TestINV5.test_negative_degraded_without_reason) ... ok
+test_negative_degraded_without_trace (tests.test_analysis_contracts.TestINV5.test_negative_degraded_without_trace) ... ok
+test_positive_degraded_with_degradation_notes (tests.test_analysis_contracts.TestINV5.test_positive_degraded_with_degradation_notes) ... ok
+test_positive_degraded_with_node_errors (tests.test_analysis_contracts.TestINV5.test_positive_degraded_with_node_errors) ... ok
+test_negative_ok_with_reason (tests.test_analysis_contracts.TestINV6.test_negative_ok_with_reason) ... ok
+test_positive_ok_reason_none (tests.test_analysis_contracts.TestINV6.test_positive_ok_reason_none) ... ok
+test_negative_duplicate_stage (tests.test_analysis_contracts.TestINV7.test_negative_duplicate_stage) ... ok
+test_negative_missing_stage (tests.test_analysis_contracts.TestINV7.test_negative_missing_stage) ... ok
+test_negative_wrong_derivation (tests.test_analysis_contracts.TestINV7.test_negative_wrong_derivation) ... ok
+test_positive_derivation (tests.test_analysis_contracts.TestINV7.test_positive_derivation) ... ok
+test_positive_seven_stages_each_once (tests.test_analysis_contracts.TestINV7.test_positive_seven_stages_each_once) ... ok
+test_analysis_error_fields (tests.test_analysis_contracts.TestINV8.test_analysis_error_fields) ... ok
+test_error_kind_enum (tests.test_analysis_contracts.TestINV8.test_error_kind_enum) ... ok
+test_error_stage_enum (tests.test_analysis_contracts.TestINV8.test_error_stage_enum) ... ok
+test_negative_invalid_stage_status (tests.test_analysis_contracts.TestINV8.test_negative_invalid_stage_status) ... ok
+test_negative_invalid_status (tests.test_analysis_contracts.TestINV8.test_negative_invalid_status) ... ok
+test_negative_invalid_stop_reason (tests.test_analysis_contracts.TestINV8.test_negative_invalid_stop_reason) ... ok
+test_negative_stop_detail_without_cancelled (tests.test_analysis_contracts.TestINV8.test_negative_stop_detail_without_cancelled) ... ok
+test_positive_valid_enums (tests.test_analysis_contracts.TestINV8.test_positive_valid_enums) ... ok
+test_stop_detail_only_when_cancelled (tests.test_analysis_contracts.TestINV8.test_stop_detail_only_when_cancelled) ... ok
+test_stop_reason_and_detail_enums (tests.test_analysis_contracts.TestINV8.test_stop_reason_and_detail_enums) ... ok
+test_compute_input_hash_deterministic (tests.test_analysis_contracts.TestInputManifest.test_compute_input_hash_deterministic) ... ok
+test_entry_fields (tests.test_analysis_contracts.TestInputManifest.test_entry_fields) ... ok
+test_input_hash_order_sensitive (tests.test_analysis_contracts.TestInputManifest.test_input_hash_order_sensitive)
+同两条记录正序/倒序哈希不同（canonical_json 保序）。 ... ok
+test_skipped_reason_field_saved (tests.test_analysis_contracts.TestInputManifest.test_skipped_reason_field_saved)
+描述性：reason 字段被保存与序列化（非强制约束验证）。 ... ok
+test_request_identity_fields (tests.test_analysis_contracts.TestModelCallIdentity.test_request_identity_fields) ... ok
+test_response_identity (tests.test_analysis_contracts.TestModelCallIdentity.test_response_identity) ... ok
+test_envelope_fields (tests.test_analysis_contracts.TestSubmissionPayload.test_envelope_fields) ... ok
+
+----------------------------------------------------------------------
+Ran 102 tests in 0.257s
+
+OK (skipped=2)
